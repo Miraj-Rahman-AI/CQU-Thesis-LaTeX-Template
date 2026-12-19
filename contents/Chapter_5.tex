@@ -1,0 +1,683 @@
+% ============================================================================
+% Chapter 5: Conclusions and Future Work
+% ============================================================================
+%
+% This chapter summarizes the entire thesis, including the main
+% research findings, contributions, limitations, and future work.
+%
+% 本章对整篇学位论文进行总结，包括主要研究成果、研究贡献、
+% 研究局限性以及未来研究方向。
+%
+% ============================================================================
+% IMPORTANT: THESIS ORGANIZATION GUIDELINES
+% 重要说明：学位论文结构安排
+% ============================================================================
+%
+% This template follows a master's thesis structure used in the
+% College of Computer Science, Chongqing University (CQU).
+%
+% 本模板采用重庆大学计算机学院硕士学位论文的一种组织结构。
+%
+% Chapter 3 presents the first research innovation.
+% 第三章介绍第一项研究创新。
+%
+% Chapter 4 presents the second research innovation.
+% 第四章介绍第二项研究创新。
+%
+% Chapter 5 summarizes both research innovations, explains their
+% relationships, and discusses their overall contributions.
+%
+% 第五章总结两项研究创新，阐述两者之间的关系，
+% 并讨论其对整体研究的贡献。
+%
+% Students from other colleges, universities, degree programs,
+% or research disciplines may modify this chapter structure
+% according to their respective academic requirements.
+%
+% 其他学院、高校、学位项目或研究方向的学生可根据
+% 各自的学术要求调整本章结构。
+%
+% ============================================================================
+% WRITING RECOMMENDATIONS
+% 写作建议
+% ============================================================================
+%
+% 1. Summarize the principal findings of both research innovations.
+%    总结两项研究创新的主要研究成果。
+%
+% 2. Highlight the theoretical and practical contributions.
+%    突出研究的理论贡献和实际应用价值。
+%
+% 3. Discuss research limitations objectively.
+%    客观分析研究中存在的局限性。
+%
+% 4. Provide specific and feasible future research directions.
+%    提出具体且可行的未来研究方向。
+%
+% 5. Avoid introducing new experiments or unsupported conclusions.
+%    避免引入新的实验内容或缺乏依据的研究结论。
+%
+% 6. Use cross-references to connect conclusions with previously
+%    presented experimental results.
+%    使用交叉引用将研究结论与前文的实验结果联系起来。
+%
+% ============================================================================
+% BILINGUAL TYPESETTING INSTRUCTIONS
+% 中英文双语排版说明
+% ============================================================================
+%
+% Both English and Chinese content are included to demonstrate
+% bilingual academic writing.
+%
+% 本章同时包含中英文内容，用于演示双语学术写作。
+%
+% Students may select either English or Chinese according
+% to their academic requirements.
+%
+% 学生可根据实际学术要求选择英文或中文进行论文写作。
+%
+% Chapter, section, and subsection headings remain in English.
+% 本示例中的章、节及小节标题均保留英文。
+%
+% Replace all illustrative content with verified research findings.
+% 请将所有示例内容替换为经过验证的真实研究成果。
+%
+% Remove unnecessary language examples before final submission.
+% 正式提交论文之前，请删除不需要的语言示例。
+% ============================================================================
+
+
+\chapter{Conclusions and Future Work}
+\label{Chapter_5}
+
+
+% ----------------------------------------------------------------------------
+% English version / 英文版本
+% ----------------------------------------------------------------------------
+
+This chapter summarizes the principal research findings,
+discusses their theoretical and practical implications,
+and identifies research limitations and future directions.
+
+Particular attention is given to the two research innovations
+presented in Chapters~\ref{Chapter_3} and~\ref{Chapter_4}.
+
+
+% ----------------------------------------------------------------------------
+% Chinese version / 中文版本
+% ----------------------------------------------------------------------------
+
+本章总结全文的主要研究成果，讨论相关研究的理论意义
+和实际应用价值，并分析研究局限性及未来研究方向。
+
+本章重点总结第~\ref{Chapter_3}~章和第~\ref{Chapter_4}~章
+提出的两项研究创新。
+
+
+% ============================================================================
+% Section 5.1: Main Conclusions
+% ============================================================================
+%
+% Summarize the overall research problem and the principal findings
+% of each research innovation.
+%
+% 总结论文的总体研究问题以及各项研究创新的主要成果。
+%
+% Use automatic chapter references instead of manual numbering.
+% 使用自动章节引用，避免手动输入章节编号。
+%
+% Examples / 示例：
+%
+% Chapter~\ref{Chapter_3}
+% Chapter~\ref{Chapter_4}
+%
+% Ensure that all referenced labels exist in the corresponding files.
+% 请确保所有引用标签均已在相应的章节文件中定义。
+% ============================================================================
+
+\section{Main Conclusions}
+\label{sec:ch5_conclusions}
+
+
+% English version / 英文版本
+
+This thesis investigated trustworthy artificial intelligence
+systems from two complementary perspectives: response-level
+safety and action-level safety.
+
+Two research innovations were developed to address
+these challenges through adaptive reasoning and
+runtime safety control.
+
+
+% Chinese version / 中文版本
+
+本论文从响应层面的安全性和操作执行层面的安全性
+两个相互补充的角度，对可信人工智能系统进行了研究。
+
+针对上述研究问题，本论文分别从自适应推理和
+运行时安全控制两个方面提出了两项研究创新。
+
+
+% ============================================================================
+% Example 1: Summary of the First Research Innovation
+% 示例1：第一项研究创新总结
+% ============================================================================
+%
+% Summarize the research problem, proposed method,
+% principal findings, and academic contributions of Chapter 3.
+%
+% 总结第三章的研究问题、所提出的方法、
+% 主要研究成果及学术贡献。
+% ============================================================================
+
+\subsection{First Research Innovation}
+\label{subsec:ch5_innovation_one}
+
+
+% English version / 英文版本
+
+Chapter~\ref{Chapter_3} presented an adaptive reasoning
+method designed to improve the safety and reliability
+of generated responses.
+
+The proposed method integrates input analysis, reasoning
+evaluation, and response refinement to balance safety
+and utility.
+
+The experimental evaluation examined safety rate,
+task success rate, and average response time,
+as illustrated in Table~\ref{tab:ch3_results}.
+
+
+% Chinese version / 中文版本
+
+第~\ref{Chapter_3}~章提出了一种自适应推理方法，
+旨在提高模型生成响应的安全性和可靠性。
+
+该方法通过输入分析、推理评估和响应优化，
+在安全性与实用性之间寻求合理的平衡。
+
+实验评估主要考察了安全率、任务成功率
+以及平均响应时间，相关结果如表~\ref{tab:ch3_results} 所示。
+
+
+% ----------------------------------------------------------------------------
+% Optional quantitative conclusion example.
+% 可选的定量研究结论示例。
+%
+% Replace XX with verified experimental results before use.
+% 使用前请将 XX 替换为经过验证的真实实验结果。
+%
+% Compared with the baseline, the proposed method improved
+% the safety rate by XX percentage points.
+%
+% 与基准方法相比，所提出的方法将安全率提高了XX个百分点。
+% ----------------------------------------------------------------------------
+
+
+% ============================================================================
+% Example 2: Summary of the Second Research Innovation
+% 示例2：第二项研究创新总结
+% ============================================================================
+%
+% Summarize the independent methodology and experimental
+% contributions presented in Chapter 4.
+%
+% 总结第四章中独立提出的研究方法及实验贡献。
+% ============================================================================
+
+\subsection{Second Research Innovation}
+\label{subsec:ch5_innovation_two}
+
+
+% English version / 英文版本
+
+Chapter~\ref{Chapter_4} presented a runtime safety control
+method designed to improve the safety of external actions
+performed by intelligent agents.
+
+The proposed framework integrates risk assessment,
+permission verification, and action control.
+
+The experimental evaluation examined blocking rate,
+task success rate, and false blocking rate,
+as illustrated in Table~\ref{tab:ch4_results}.
+
+
+% Chinese version / 中文版本
+
+第~\ref{Chapter_4}~章提出了一种运行时安全控制方法，
+旨在提高智能体执行外部操作时的安全性。
+
+所提出的框架主要由风险评估、
+权限验证以及操作控制三个模块组成。
+
+实验评估主要考察了阻止率、任务成功率以及误阻率，
+相关结果如表~\ref{tab:ch4_results} 所示。
+
+
+% ----------------------------------------------------------------------------
+% Optional quantitative conclusion example.
+% 可选的定量研究结论示例。
+%
+% The proposed method achieved a blocking rate of XX\%
+% and a false blocking rate of XX\%.
+%
+% 所提出的方法取得了XX\%的阻止率和XX\%的误阻率。
+%
+% Use \% to display a percentage symbol in LaTeX.
+% 在 LaTeX 中使用 \% 显示百分号。
+% ----------------------------------------------------------------------------
+
+
+% ============================================================================
+% Example 3: Overall Research Contributions
+% 示例3：总体研究贡献
+% ============================================================================
+%
+% Explain the relationship between the two research innovations
+% and their contribution to the overall research objectives.
+%
+% 说明两项研究创新之间的关系，
+% 以及它们对总体研究目标的贡献。
+% ============================================================================
+
+\subsection{Overall Research Contributions}
+\label{subsec:ch5_overall_contributions}
+
+
+% English version / 英文版本
+
+The two research innovations address safety challenges
+in response generation and action execution, respectively.
+
+The first innovation focuses on what a model generates,
+while the second focuses on what an agent executes.
+
+Together, these innovations provide complementary
+approaches to designing trustworthy artificial
+intelligence systems.
+
+
+% Chinese version / 中文版本
+
+两项研究创新分别从响应生成和操作执行两个层面
+研究人工智能系统的安全性问题。
+
+第一项研究创新主要关注模型生成的内容，
+第二项研究创新主要关注智能体执行的操作。
+
+两项研究共同为可信人工智能系统的设计
+提供了相互补充的研究思路。
+
+
+% ============================================================================
+% Section 5.2: Theoretical and Practical Implications
+% ============================================================================
+%
+% Explain how the research contributes to academic knowledge
+% and practical applications.
+%
+% 说明本研究对学术发展和实际应用的贡献。
+%
+% The following subsections may be combined or modified
+% according to your research discipline.
+%
+% 以下小节可以根据实际研究方向进行合并或修改。
+% ============================================================================
+
+\section{Theoretical and Practical Implications}
+\label{sec:ch5_implications}
+
+
+% ----------------------------------------------------------------------------
+% Theoretical implications / 理论意义
+% ----------------------------------------------------------------------------
+
+\subsection{Theoretical Implications}
+\label{subsec:ch5_theoretical}
+
+
+% English version / 英文版本
+
+From a theoretical perspective, this thesis connects
+response-level safety and action-level safety within
+a common research framework.
+
+This perspective contributes to understanding the
+relationships among model reasoning, decision-making,
+and system safety.
+
+
+% Chinese version / 中文版本
+
+从理论角度来看，本论文将响应层面的安全性
+与操作执行层面的安全性纳入统一的研究框架。
+
+该研究有助于进一步理解模型推理、决策过程
+以及系统安全性之间的关系。
+
+
+% ----------------------------------------------------------------------------
+% Practical implications / 实际应用价值
+% ----------------------------------------------------------------------------
+
+\subsection{Practical Implications}
+\label{subsec:ch5_practical}
+
+
+% English version / 英文版本
+
+From a practical perspective, the proposed methods
+can inform the safety design and evaluation
+of intelligent systems.
+
+Potential applications include intelligent assistants,
+automated workflows, and decision-support systems.
+
+
+% Chinese version / 中文版本
+
+从实际应用角度来看，所提出的方法可以为
+智能系统的安全设计和性能评估提供参考。
+
+潜在应用领域包括智能助手、自动化工作流程
+以及智能决策支持系统。
+
+
+% ============================================================================
+% Section 5.3: Research Limitations
+% ============================================================================
+%
+% Discuss limitations related to datasets, experimental environments,
+% computational resources, and methodological assumptions.
+%
+% 讨论与数据集、实验环境、计算资源以及研究方法假设
+% 相关的局限性。
+%
+% Research limitations should be described objectively
+% and supported by the actual research conditions.
+%
+% 研究局限性应结合实际研究条件进行客观描述。
+% ============================================================================
+
+\section{Limitations}
+\label{sec:ch5_limitations}
+
+
+% English version / 英文版本
+
+Despite the contributions of this thesis,
+several limitations remain.
+
+
+% Chinese version / 中文版本
+
+尽管本论文提出了两项研究创新，
+但仍然存在一些局限性。
+
+
+% ============================================================================
+% Example 4: Bilingual Numbered List
+% 示例4：中英文双语编号列表
+% ============================================================================
+%
+% Use enumerate to generate an automatically numbered list.
+% 使用 enumerate 环境生成自动编号列表。
+%
+% Use \textbf{} to emphasize important keywords.
+% 使用 \textbf{} 突出显示重要关键词。
+%
+% English and Chinese descriptions can share the same item number.
+% 中英文描述可以共用同一个列表编号。
+% ============================================================================
+
+\begin{enumerate}
+	
+	% ------------------------------------------------------------------------
+	% Limitation 1 / 局限性1
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Dataset Limitations.}
+	
+	The selected datasets may not fully represent
+	the complexity and diversity of real-world applications.
+	
+	\textbf{数据集的局限性。}
+	
+	所选数据集可能无法充分反映实际应用环境中的
+	复杂性和多样性。
+	
+	
+	% ------------------------------------------------------------------------
+	% Limitation 2 / 局限性2
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Model Generalization.}
+	
+	The generalizability of the findings across different
+	models and application environments requires
+	further investigation.
+	
+	\textbf{模型泛化能力。}
+	
+	相关研究结果在不同模型和应用环境中的适用性
+	仍需要进一步验证。
+	
+	
+	% ------------------------------------------------------------------------
+	% Limitation 3 / 局限性3
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Computational Resources.}
+	
+	Limited computational resources may restrict
+	the scale of experiments and parameter analysis.
+	
+	\textbf{计算资源限制。}
+	
+	有限的计算资源可能限制实验规模
+	以及参数分析的范围。
+	
+	
+	% ------------------------------------------------------------------------
+	% Limitation 4 / 局限性4
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Real-World Deployment.}
+	
+	Controlled experimental environments may not capture
+	all conditions encountered during long-term deployment.
+	
+	\textbf{实际应用环境。}
+	
+	受控实验环境可能无法覆盖长期实际部署过程中
+	出现的所有复杂情况。
+	
+	
+	% ------------------------------------------------------------------------
+	% Limitation 5 / 局限性5
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Integrated Evaluation.}
+	
+	Independent evaluations of the two research innovations
+	do not establish their combined effectiveness.
+	
+	\textbf{综合评估的局限性。}
+	
+	对两项研究创新分别进行独立评估，
+	尚不能确定其联合应用时的整体有效性。
+	
+\end{enumerate}
+
+
+% ============================================================================
+% Section 5.4: Future Work
+% ============================================================================
+%
+% Future research directions should correspond to the limitations
+% identified in the preceding section.
+%
+% 未来研究方向应与上一节中提出的研究局限性相对应。
+%
+% Each direction should describe a specific research opportunity
+% and its expected academic or practical value.
+%
+% 每个研究方向应说明具体的研究机会
+% 以及预期的学术意义或实际应用价值。
+%
+% Avoid vague or unrealistic research objectives.
+% 避免提出过于笼统或不切实际的研究目标。
+% ============================================================================
+
+\section{Future Work}
+\label{sec:ch5_future_work}
+
+
+% English version / 英文版本
+
+Based on the limitations identified in
+Section~\ref{sec:ch5_limitations}, future research
+may proceed in the following directions.
+
+
+% Chinese version / 中文版本
+
+针对第~\ref{sec:ch5_limitations}~节中提出的研究局限性，
+未来研究可以从以下几个方面展开。
+
+
+% ============================================================================
+% Example 5: Future Research Directions
+% 示例5：未来研究方向
+% ============================================================================
+
+\begin{enumerate}
+	
+	% ------------------------------------------------------------------------
+	% Future Direction 1 / 未来研究方向1
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Expanding Experimental Datasets.}
+	
+	Evaluate the proposed methods using larger
+	and more diverse datasets covering different
+	application scenarios.
+	
+	\textbf{扩展实验数据集。}
+	
+	使用规模更大、类型更加多样且覆盖不同应用场景的
+	数据集，进一步验证所提出方法的有效性。
+	
+	
+	% ------------------------------------------------------------------------
+	% Future Direction 2 / 未来研究方向2
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Improving Model Generalization.}
+	
+	Investigate generalization across different model
+	architectures, task categories, and application environments.
+	
+	\textbf{提高模型泛化能力。}
+	
+	在不同模型架构、任务类型以及应用环境下，
+	进一步研究所提出方法的泛化能力。
+	
+	
+	% ------------------------------------------------------------------------
+	% Future Direction 3 / 未来研究方向3
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Enhancing Computational Efficiency.}
+	
+	Investigate efficient computational methods to reduce
+	resource consumption and response time while preserving
+	system performance.
+	
+	\textbf{提高计算效率。}
+	
+	研究更加高效的计算方法，在保持系统性能的同时，
+	降低计算资源消耗和响应时间。
+	
+	
+	% ------------------------------------------------------------------------
+	% Future Direction 4 / 未来研究方向4
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Real-World Evaluation.}
+	
+	Conduct long-term evaluations in realistic environments
+	to examine system stability, reliability, and adaptability.
+	
+	\textbf{加强实际应用验证。}
+	
+	在更加真实的应用环境中开展长期实验，
+	评估系统的稳定性、可靠性以及适应能力。
+	
+	
+	% ------------------------------------------------------------------------
+	% Future Direction 5 / 未来研究方向5
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Integration of Research Innovations.}
+	
+	Investigate the interaction between the two proposed
+	methods and evaluate their combined performance
+	under consistent experimental conditions.
+	
+	\textbf{整合两项研究创新。}
+	
+	进一步研究两项创新方法之间的协同关系，
+	并在统一的实验条件下评估其联合应用时的整体性能。
+	
+\end{enumerate}
+
+
+% ============================================================================
+% Final Concluding Paragraph
+% 全文总结段落
+% ============================================================================
+%
+% End the thesis with a concise statement describing its
+% overall academic significance and future research potential.
+%
+% 使用简洁的总结性段落结束论文正文，
+% 概括研究的整体学术意义及未来研究潜力。
+%
+% Avoid introducing new experimental data, figures, or tables
+% in the final concluding paragraph.
+%
+% 避免在全文总结段落中引入新的实验数据、图片或表格。
+% ============================================================================
+
+
+% English version / 英文版本
+
+Overall, this thesis investigated the safety of intelligent
+systems from the perspectives of response generation
+and action execution.
+
+The two research innovations provide a foundation
+for further investigation into safer, more reliable,
+and more efficient artificial intelligence systems.
+
+
+% Chinese version / 中文版本
+
+总体而言，本论文从响应生成和操作执行两个方面
+研究了智能系统的安全性问题。
+
+两项研究创新为进一步研究更加安全、可靠
+且高效的人工智能系统奠定了基础。
+
+
+% ============================================================================
+% End of Chapter 5
+% 第五章结束
+%
+% End of the Main Thesis Chapters
+% 学位论文正文结束
+% ============================================================================

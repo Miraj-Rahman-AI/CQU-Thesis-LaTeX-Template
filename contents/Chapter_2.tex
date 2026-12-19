@@ -1,0 +1,980 @@
+% ============================================================================
+% Chapter 2: Related Work and Technical Foundations
+% ============================================================================
+%
+% This chapter demonstrates how to present literature reviews,
+% theoretical foundations, mathematical equations, academic citations,
+% and comparative tables.
+%
+% 本章演示如何撰写文献综述、理论基础、数学公式、
+% 学术文献引用以及对比表格。
+%
+% IMPORTANT INSTRUCTIONS / 重要使用说明
+%
+% 1. Both English and Chinese content are included to demonstrate
+%    bilingual typesetting.
+%    本章同时包含中英文内容，用于演示双语排版功能。
+%
+% 2. Students may select either English or Chinese according
+%    to their college and degree program requirements.
+%    学生可根据所在学院及学位项目的要求选择英文或中文。
+%
+% 3. Replace all illustrative content with your own research.
+%    请将所有示例内容替换为您自己的研究内容。
+%
+% 4. Replace citation keys with the corresponding entries
+%    in your BibTeX database.
+%    请根据您的 BibTeX 文献数据库替换相应的引用键。
+%
+% 5. Mathematical equations should only appear once when
+%    presenting equivalent bilingual explanations.
+%    在提供中英文对照说明时，相同的数学公式只需展示一次。
+%
+% 6. Remove unnecessary language examples before final submission.
+%    正式提交论文之前，请删除不需要的语言示例。
+% ============================================================================
+
+
+\chapter{Related Work and Technical Foundations}
+\label{Chapter_2}
+
+
+% ----------------------------------------------------------------------------
+% English version / 英文版本
+% ----------------------------------------------------------------------------
+
+This chapter reviews existing research, introduces the
+fundamental theories and technologies, and identifies
+the research gaps that motivate the two research innovations
+presented in Chapters~\ref{Chapter_3} and~\ref{Chapter_4}.
+
+
+% ----------------------------------------------------------------------------
+% Chinese version / 中文版本
+% ----------------------------------------------------------------------------
+
+本章回顾现有研究，介绍相关基本理论与技术，
+并分析已有研究中存在的不足，
+为第~\ref{Chapter_3}~章和第~\ref{Chapter_4}~章
+提出的两项研究创新奠定基础。
+
+
+% ============================================================================
+% Section 2.1: Related Work
+% ============================================================================
+%
+% Review representative studies and explain their relationships
+% with your research problem.
+%
+% 回顾具有代表性的研究，并说明其与本文研究问题之间的关系。
+%
+% Organize the literature according to research directions,
+% methodologies, or technological developments.
+%
+% 根据研究方向、研究方法或技术发展过程组织相关文献。
+% ============================================================================
+
+\section{Related Work}
+\label{sec:related_work}
+
+
+% English version / 英文版本
+
+Recent advances in artificial intelligence and machine
+learning have expanded the capabilities of intelligent
+systems in language understanding, reasoning, and decision-making
+\cite{Ouyang2022InstructGPT,Wei2022ChainOfThought,
+	Chung2024ScalingInstructionFinetunedModels}.
+
+Existing studies can be categorized according to their
+modeling approaches, optimization strategies,
+and application environments.
+
+
+% Chinese version / 中文版本
+
+近年来，人工智能与机器学习技术的发展提升了智能系统
+在语言理解、推理和决策等方面的能力
+\cite{Ouyang2022InstructGPT,Wei2022ChainOfThought,
+	Chung2024ScalingInstructionFinetunedModels}。
+
+现有研究可以根据建模方法、优化策略以及应用环境
+进行分类和分析。
+
+
+% ============================================================================
+% Example 1: Traditional Approaches
+% 示例1：传统研究方法
+% ============================================================================
+
+\subsection{Traditional Approaches}
+\label{subsec:ch2_traditional_approaches}
+
+
+% English version / 英文版本
+
+Traditional approaches generally rely on mathematical
+models, statistical analysis, predefined rules,
+and expert knowledge.
+
+Classical decision-making and search techniques provide
+a theoretical foundation for many intelligent systems.
+Monte Carlo tree search is one example of a structured
+decision-making approach
+\cite{Vodopivec2017MCTSReinforcementLearning}.
+
+
+% Chinese version / 中文版本
+
+传统方法通常依赖数学模型、统计分析、
+预定义规则以及专家知识。
+
+经典决策方法与搜索技术为许多智能系统提供了理论基础。
+蒙特卡洛树搜索是结构化决策方法的一个典型示例
+\cite{Vodopivec2017MCTSReinforcementLearning}。
+
+
+% ============================================================================
+% Example 2: Machine Learning Approaches
+% 示例2：机器学习方法
+% ============================================================================
+
+\subsection{Machine Learning Approaches}
+\label{subsec:ch2_machine_learning}
+
+
+% English version / 英文版本
+
+Machine learning enables computational systems to learn
+patterns and relationships from historical data.
+
+In language model development, instruction tuning and
+preference learning provide approaches for improving
+model behavior
+\cite{Ouyang2022InstructGPT,Rafailov2023DPO,
+	Chung2024ScalingInstructionFinetunedModels}.
+
+Safety-oriented optimization further considers the
+relationship between helpfulness and safety
+\cite{Dai2024SafeRLHF}.
+
+
+% Chinese version / 中文版本
+
+机器学习使计算系统能够从历史数据中学习
+潜在的规律及变量之间的关系。
+
+在语言模型开发过程中，指令微调和偏好学习
+为改善模型行为提供了有效的研究方法
+\cite{Ouyang2022InstructGPT,Rafailov2023DPO,
+	Chung2024ScalingInstructionFinetunedModels}。
+
+面向安全性的优化方法进一步考虑了模型
+有用性与安全性之间的关系
+\cite{Dai2024SafeRLHF}。
+
+
+% ============================================================================
+% Example 3: Deep Learning and Large Language Models
+% 示例3：深度学习与大语言模型
+% ============================================================================
+
+\subsection{Deep Learning and Large Language Models}
+\label{subsec:ch2_deep_learning}
+
+
+% English version / 英文版本
+
+Deep learning methods support representation learning
+and complex information processing.
+
+Large language models (LLMs) have demonstrated capabilities
+in structured reasoning and complex problem-solving
+\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}.
+
+Furthermore, multimodal learning extends these capabilities
+to visual understanding and cross-modal information processing
+\cite{Radford2021CLIP,Liu2023VisualInstructionTuning,
+	Dai2023InstructBLIP}.
+
+
+% Chinese version / 中文版本
+
+深度学习方法能够支持特征表示学习
+以及复杂的信息处理任务。
+
+大语言模型（Large Language Models, LLMs）
+在结构化推理和复杂问题求解方面展现出了较强的能力
+\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}。
+
+此外，多模态学习进一步将这些能力扩展至
+视觉理解和跨模态信息处理领域
+\cite{Radford2021CLIP,Liu2023VisualInstructionTuning,
+	Dai2023InstructBLIP}。
+
+
+% ============================================================================
+% Example 4: Intelligent Agent Systems
+% 示例4：智能体系统
+% ============================================================================
+
+\subsection{Intelligent Agent Systems}
+\label{subsec:ch2_intelligent_agents}
+
+
+% English version / 英文版本
+
+Intelligent agents extend language models by integrating
+planning, memory, information retrieval, and external tools
+\cite{Wang2024LLMAgentsSurvey,Kang2025MemoryOS}.
+
+Retrieval-augmented generation (RAG) enables models to
+incorporate external information during response generation
+\cite{Lewis2020RAG,Jiang2023ActiveRAG}.
+
+These capabilities also introduce additional requirements
+for privacy protection, authorization, and operational safety
+\cite{Deng2025AIAgentsUnderThreat,
+	Wang2025PrivacyRisksLLMAgents,
+	Zhang2024InjecAgent}.
+
+
+% Chinese version / 中文版本
+
+智能体通过集成规划、记忆、信息检索以及外部工具，
+进一步扩展了语言模型的应用能力
+\cite{Wang2024LLMAgentsSurvey,Kang2025MemoryOS}。
+
+检索增强生成（Retrieval-Augmented Generation, RAG）
+使模型能够在生成响应的过程中利用外部信息
+\cite{Lewis2020RAG,Jiang2023ActiveRAG}。
+
+这些能力同时对隐私保护、权限管理以及操作安全性
+提出了更高的要求
+\cite{Deng2025AIAgentsUnderThreat,
+	Wang2025PrivacyRisksLLMAgents,
+	Zhang2024InjecAgent}。
+
+
+% ============================================================================
+% Section 2.2: Technical Foundations
+% ============================================================================
+%
+% Introduce the fundamental theories, mathematical models,
+% and technical concepts used in the subsequent chapters.
+%
+% 介绍后续章节所涉及的基本理论、数学模型及相关技术概念。
+%
+% Required mathematical packages / 所需数学宏包：
+%
+% \usepackage{amsmath}
+% \usepackage{amssymb}
+% \usepackage{amsfonts}
+%
+% Common mathematical environments / 常用数学环境：
+%
+% $...$          Inline equation / 行内公式
+% equation       Numbered equation / 带编号公式
+% equation*      Unnumbered equation / 无编号公式
+% align          Multiple aligned equations / 多行对齐公式
+% cases          Piecewise function / 分段函数
+% \eqref{}       Equation reference / 公式引用
+% ============================================================================
+
+\section{Technical Foundations}
+\label{sec:technical_foundations}
+
+
+% English version / 英文版本
+
+This section introduces the fundamental mathematical
+concepts and optimization principles relevant to the
+proposed research methodologies.
+
+
+% Chinese version / 中文版本
+
+本节介绍与所提出研究方法相关的基本数学概念
+以及优化原理。
+
+
+% ============================================================================
+% Example 5: Mathematical Formulation
+% 示例5：数学公式与变量定义
+% ============================================================================
+
+\subsection{Mathematical Formulation}
+\label{subsec:ch2_mathematical_formulation}
+
+
+% English version / 英文版本
+
+Let $\mathcal{D}$ denote a dataset containing $N$
+observations, where each observation consists of an
+input feature vector and its corresponding target value.
+
+
+% Chinese version / 中文版本
+
+设 $\mathcal{D}$ 表示一个包含 $N$ 个样本的数据集，
+其中每个样本由输入特征向量及其对应的目标值组成。
+
+
+% Dataset definition.
+% 数据集定义。
+
+\begin{equation}
+	\mathcal{D}
+	=
+	\left\{
+	(\mathbf{x}_i,y_i)
+	\right\}_{i=1}^{N}.
+	\label{eq:ch2_dataset}
+\end{equation}
+
+
+% English version / 英文版本
+
+A general prediction model can be expressed as follows.
+
+
+% Chinese version / 中文版本
+
+一般预测模型可以表示为以下形式。
+
+
+% Numbered mathematical equation.
+% 自动编号的数学公式。
+
+\begin{equation}
+	\hat{y}_i
+	=
+	f_{\boldsymbol{\theta}}(\mathbf{x}_i),
+	\label{eq:prediction_model}
+\end{equation}
+
+
+% English explanation of mathematical symbols.
+% 数学符号的英文说明。
+
+where $\mathbf{x}_i$ represents the input feature vector,
+$\boldsymbol{\theta}$ denotes the model parameters,
+and $\hat{y}_i$ represents the predicted output.
+
+
+% Chinese explanation of mathematical symbols.
+% 数学符号的中文说明。
+
+其中，$\mathbf{x}_i$ 表示输入特征向量，
+$\boldsymbol{\theta}$ 表示模型参数，
+$\hat{y}_i$ 表示模型的预测结果。
+
+
+% ============================================================================
+% Example 6: Optimization Objective
+% 示例6：优化目标
+% ============================================================================
+
+\subsection{Optimization Objective}
+\label{subsec:ch2_optimization_objective}
+
+
+% English version / 英文版本
+
+The optimization objective is to minimize the difference
+between predicted and observed values.
+
+For a regression task, the mean squared error (MSE)
+can be employed as the loss function.
+
+
+% Chinese version / 中文版本
+
+优化目标是最小化模型预测值与实际观测值之间的差异。
+
+对于回归任务，可以采用均方误差
+（Mean Squared Error, MSE）作为损失函数。
+
+
+% Loss function.
+% 损失函数。
+
+\begin{equation}
+	\mathcal{L}(\boldsymbol{\theta})
+	=
+	\frac{1}{N}
+	\sum_{i=1}^{N}
+	\left(
+	y_i-\hat{y}_i
+	\right)^2.
+	\label{eq:loss_function}
+\end{equation}
+
+
+% English version / 英文版本
+
+The optimal model parameters are obtained by minimizing
+the loss function defined in Eq.~\eqref{eq:loss_function}.
+
+
+% Chinese version / 中文版本
+
+通过最小化式~\eqref{eq:loss_function} 所定义的损失函数，
+可以求得最优模型参数。
+
+
+% Optimization objective.
+% 优化目标。
+
+\begin{equation}
+	\boldsymbol{\theta}^{*}
+	=
+	\underset{\boldsymbol{\theta}}{\arg\min}
+	\;
+	\mathcal{L}(\boldsymbol{\theta}).
+	\label{eq:ch2_optimal_parameters}
+\end{equation}
+
+
+% English version / 英文版本
+
+Different optimization objectives may be adopted according
+to the research task, including preference-based learning
+and safety-oriented optimization
+\cite{Rafailov2023DPO,Dai2024SafeRLHF}.
+
+
+% Chinese version / 中文版本
+
+根据研究任务的不同，可以采用不同的优化目标，
+例如基于偏好的学习方法以及面向安全性的优化方法
+\cite{Rafailov2023DPO,Dai2024SafeRLHF}。
+
+
+% ============================================================================
+% Example 7: Multiple Aligned Mathematical Equations
+% 示例7：多行对齐数学公式
+% ============================================================================
+%
+% Use & to specify the alignment position.
+% 使用 & 指定公式的对齐位置。
+%
+% Use \\ to start a new equation line.
+% 使用 \\ 开始新的一行公式。
+%
+% Each equation can have an independent reference label.
+% 每个公式均可设置独立的引用标签。
+% ============================================================================
+
+\subsection{Evaluation Metrics}
+\label{subsec:ch2_evaluation_metrics}
+
+
+% English version / 英文版本
+
+Performance evaluation commonly considers multiple metrics
+to provide a comprehensive assessment
+\cite{Liang2023HELM,Wang2023DecodingTrust}.
+
+For illustration, three commonly used regression metrics
+are defined below.
+
+
+% Chinese version / 中文版本
+
+性能评估通常采用多个评价指标，
+以实现更加全面的性能分析
+\cite{Liang2023HELM,Wang2023DecodingTrust}。
+
+作为示例，以下给出三种常用回归评价指标的数学定义。
+
+
+\begin{align}
+	
+	% Mean Absolute Error / 平均绝对误差
+	\mathrm{MAE}
+	&=
+	\frac{1}{N}
+	\sum_{i=1}^{N}
+	\left|y_i-\hat{y}_i\right|,
+	\label{eq:ch2_mae}
+	\\
+	
+	% Mean Squared Error / 均方误差
+	\mathrm{MSE}
+	&=
+	\frac{1}{N}
+	\sum_{i=1}^{N}
+	(y_i-\hat{y}_i)^2,
+	\label{eq:ch2_mse}
+	\\
+	
+	% Root Mean Squared Error / 均方根误差
+	\mathrm{RMSE}
+	&=
+	\sqrt{
+		\frac{1}{N}
+		\sum_{i=1}^{N}
+		(y_i-\hat{y}_i)^2
+	}.
+	\label{eq:ch2_rmse}
+	
+\end{align}
+
+
+% English version / 英文版本
+
+For the same prediction task and evaluation dataset,
+lower values of these metrics indicate smaller
+prediction errors.
+
+
+% Chinese version / 中文版本
+
+对于相同的预测任务和评价数据集，
+上述指标的数值越小，表示预测误差越小。
+
+
+% ============================================================================
+% Example 8: Piecewise Mathematical Function
+% 示例8：分段数学函数
+% ============================================================================
+
+\subsection{Decision Function}
+\label{subsec:ch2_decision_function}
+
+
+% English version / 英文版本
+
+A threshold-based decision function provides a simple
+example of converting a continuous score into a discrete
+classification result.
+
+
+% Chinese version / 中文版本
+
+基于阈值的决策函数可以将连续得分转换为离散分类结果，
+其数学表达式如下。
+
+
+\begin{equation}
+	D(x)=
+	\begin{cases}
+		1, & S(x)\geq\tau, \\
+		0, & S(x)<\tau.
+	\end{cases}
+	\label{eq:ch2_decision_function}
+\end{equation}
+
+
+% English version / 英文版本
+
+Here, $S(x)$ represents the evaluation score,
+$\tau$ denotes the decision threshold,
+and $D(x)$ represents the classification result.
+
+
+% Chinese version / 中文版本
+
+其中，$S(x)$ 表示评价得分，
+$\tau$ 表示决策阈值，
+$D(x)$ 表示最终分类结果。
+
+
+% ============================================================================
+% Section 2.3: Comparison of Existing Methods
+% ============================================================================
+%
+% This section demonstrates how to compare existing research
+% methods using bilingual academic tables and citations.
+%
+% 本节演示如何使用中英文双语学术表格及参考文献
+% 对现有研究方法进行比较。
+% ============================================================================
+
+\section{Comparison of Existing Methods}
+\label{sec:method_comparison}
+
+
+% English version / 英文版本
+
+Existing research methods differ in their objectives,
+computational requirements, and application scenarios.
+
+Table~\ref{tab:method_comparison} summarizes their
+representative advantages and limitations.
+
+
+% Chinese version / 中文版本
+
+现有研究方法在研究目标、计算资源需求以及应用场景等
+方面存在差异。
+
+表~\ref{tab:method_comparison} 总结了不同研究方法的
+主要优势与潜在局限性。
+
+
+% ============================================================================
+% Example 9: Bilingual Three-Line Comparison Table
+% 示例9：中英文双语三线对比表
+% ============================================================================
+%
+% Required packages / 所需宏包：
+%
+% \usepackage{booktabs}
+% \usepackage{tabularx}
+% \usepackage{array}
+%
+% Table formatting commands / 表格排版命令：
+%
+% \toprule       Top horizontal line / 顶部横线
+% \midrule       Middle horizontal line / 中间横线
+% \bottomrule    Bottom horizontal line / 底部横线
+% \addlinespace  Additional row spacing / 增加行间距
+% \newline       Line break inside a cell / 单元格内部换行
+%
+% Academic citations can be inserted directly into table cells.
+% 学术参考文献可以直接插入表格单元格中。
+% ============================================================================
+
+\begin{table}[htbp]
+	
+	\centering
+	
+	% Bilingual table caption.
+	% 中英文双语表格标题。
+	
+	\caption{现有研究方法对比。}
+	
+	\label{tab:method_comparison}
+	
+	% Adjust row spacing.
+	% 调整行间距。
+	\renewcommand{\arraystretch}{1.2}
+	
+	% Adjust column spacing.
+	% 调整列间距。
+	\setlength{\tabcolsep}{5pt}
+	
+	\small
+	
+	\begin{tabularx}{\textwidth}{
+			@{}
+			>{\raggedright\arraybackslash}p{0.28\textwidth}
+			>{\raggedright\arraybackslash}X
+			>{\raggedright\arraybackslash}X
+			@{}
+		}
+		
+		\toprule
+		
+		\textbf{Method}
+		\newline
+		\textbf{研究方法}
+		
+		& \textbf{Advantages}
+		\newline
+		\textbf{主要优势}
+		
+		& \textbf{Limitations}
+		\newline
+		\textbf{潜在局限性} \\
+		
+		\midrule
+		
+		% Method 1 / 方法1
+		
+		Instruction tuning
+		\newline
+		指令微调
+		\cite{Chung2024ScalingInstructionFinetunedModels}
+		
+		& Improved instruction following
+		\newline
+		改善指令遵循能力
+		
+		& Dependence on training data
+		\newline
+		依赖训练数据质量 \\
+		
+		\addlinespace
+		
+		% Method 2 / 方法2
+		
+		Preference learning
+		\newline
+		偏好学习
+		\cite{Rafailov2023DPO}
+		
+		& Alignment with preferences
+		\newline
+		实现偏好对齐
+		
+		& Dependence on preference data
+		\newline
+		依赖偏好数据 \\
+		
+		\addlinespace
+		
+		% Method 3 / 方法3
+		
+		Structured reasoning
+		\newline
+		结构化推理
+		\cite{Yao2023TreeOfThoughts}
+		
+		& Exploration of alternative solutions
+		\newline
+		探索多种候选解决方案
+		
+		& Additional computational cost
+		\newline
+		额外的计算成本 \\
+		
+		\addlinespace
+		
+		% Method 4 / 方法4
+		
+		Retrieval-augmented generation
+		\newline
+		检索增强生成
+		\cite{Lewis2020RAG}
+		
+		& Access to external knowledge
+		\newline
+		获取外部知识
+		
+		& Dependence on retrieval quality
+		\newline
+		依赖检索质量 \\
+		
+		\addlinespace
+		
+		% Method 5 / 方法5
+		
+		Intelligent agents
+		\newline
+		智能体
+		\cite{Wang2024LLMAgentsSurvey}
+		
+		& Autonomous task execution
+		\newline
+		自主任务执行
+		
+		& Additional security requirements
+		\newline
+		额外的安全需求 \\
+		
+		\bottomrule
+		
+	\end{tabularx}
+	
+\end{table}
+
+
+% English version / 英文版本
+
+The comparison illustrates that different methodologies
+address different research objectives.
+Their suitability depends on the application requirements
+and available computational resources.
+
+
+% Chinese version / 中文版本
+
+对比结果表明，不同的研究方法适用于不同的研究目标。
+其适用性取决于实际应用需求以及可用的计算资源。
+
+
+% ============================================================================
+% Section 2.4: Research Gaps
+% ============================================================================
+%
+% Identify research limitations supported by existing literature.
+% 根据已有文献分析现有研究的不足。
+%
+% Explain how these limitations motivate the research innovations
+% introduced in Chapters 3 and 4.
+%
+% 说明现有研究的不足如何构成第三章和第四章
+% 两项研究创新的研究动机。
+% ============================================================================
+
+\section{Research Gaps}
+\label{sec:research_gaps}
+
+
+% English version / 英文版本
+
+Despite considerable progress, several research challenges
+remain in the development of trustworthy intelligent systems.
+
+
+% Chinese version / 中文版本
+
+尽管现有研究取得了显著进展，
+可信智能系统的开发仍然面临以下研究挑战。
+
+
+% ============================================================================
+% Example 10: Bilingual Numbered List with Citations
+% 示例10：包含参考文献的中英文双语编号列表
+% ============================================================================
+%
+% The enumerate environment automatically generates numbering.
+% enumerate 环境将自动生成列表编号。
+%
+% Use itemize instead of enumerate for an unordered list.
+% 如需使用无序列表，请将 enumerate 替换为 itemize。
+% ============================================================================
+
+\begin{enumerate}
+	
+	% ------------------------------------------------------------------------
+	% Research Gap 1 / 研究不足1
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Limited Generalization.}
+	
+	Model performance may vary across different tasks,
+	datasets, and application environments
+	\cite{Liang2023HELM,Wang2023DecodingTrust}.
+	
+	\textbf{泛化能力有限。}
+	
+	模型性能可能随着任务类型、数据集以及应用环境的变化
+	而发生改变
+	\cite{Liang2023HELM,Wang2023DecodingTrust}。
+	
+	
+	% ------------------------------------------------------------------------
+	% Research Gap 2 / 研究不足2
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Response-Level Safety.}
+	
+	Existing alignment methods may provide inconsistent
+	safety performance under challenging input conditions
+	\cite{Wei2023Jailbroken,Mazeika2024HarmBench,
+		Jiang2024WildTeaming}.
+	
+	\textbf{响应层面的安全性。}
+	
+	在复杂输入条件下，现有对齐方法的安全性能
+	可能存在不一致的情况
+	\cite{Wei2023Jailbroken,Mazeika2024HarmBench,
+		Jiang2024WildTeaming}。
+	
+	
+	% ------------------------------------------------------------------------
+	% Research Gap 3 / 研究不足3
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Action-Level Safety.}
+	
+	Intelligent agents require effective permission management
+	and runtime safeguards when interacting with external tools
+	\cite{Zhang2024InjecAgent,xiang2025guardagent,
+		an2025ipiguard}.
+	
+	\textbf{操作执行层面的安全性。}
+	
+	智能体在与外部工具交互时，
+	需要有效的权限管理和运行时安全保护机制
+	\cite{Zhang2024InjecAgent,xiang2025guardagent,
+		an2025ipiguard}。
+	
+	
+	% ------------------------------------------------------------------------
+	% Research Gap 4 / 研究不足4
+	% ------------------------------------------------------------------------
+	
+	\item \textbf{Computational Efficiency.}
+	
+	Multi-step reasoning and structured search may increase
+	computational cost and response latency
+	\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}.
+	
+	\textbf{计算效率。}
+	
+	多步推理和结构化搜索可能增加计算成本及响应延迟
+	\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}。
+	
+\end{enumerate}
+
+
+% ----------------------------------------------------------------------------
+% Relationship with subsequent research innovations.
+% 与后续研究创新之间的关系。
+% ----------------------------------------------------------------------------
+
+% English version / 英文版本
+
+These research gaps motivate the two complementary
+research innovations presented in this thesis.
+
+Chapter~\ref{Chapter_3} investigates response-level safety,
+while Chapter~\ref{Chapter_4} examines safety during
+external action execution.
+
+
+% Chinese version / 中文版本
+
+上述研究不足构成了本论文提出两项互补研究创新的
+主要研究动机。
+
+第~\ref{Chapter_3}~章主要研究响应层面的安全性，
+第~\ref{Chapter_4}~章主要研究外部操作执行过程中的安全性。
+
+
+% ============================================================================
+% Section 2.5: Chapter Summary
+% ============================================================================
+%
+% Summarize the reviewed literature and technical foundations.
+% 总结本章所介绍的相关研究及技术基础。
+%
+% Establish a logical connection with the following chapters.
+% 建立本章与后续章节之间的逻辑联系。
+%
+% Avoid introducing new experimental results in this section.
+% 本节应避免引入新的实验结果。
+% ============================================================================
+
+\section{Chapter Summary}
+\label{sec:chapter2_summary}
+
+
+% English version / 英文版本
+
+This chapter reviewed representative research methodologies,
+introduced fundamental mathematical concepts, and compared
+the advantages and limitations of existing approaches.
+
+The identified research gaps establish the motivation
+for the two research innovations presented in the following
+chapters.
+
+Chapter~\ref{Chapter_3} introduces the first research innovation,
+including its proposed framework, mathematical formulation,
+algorithm design, experimental results, and analysis.
+
+
+% Chinese version / 中文版本
+
+本章回顾了具有代表性的研究方法，
+介绍了基本数学概念，并对现有研究方法的优势
+及其局限性进行了比较分析。
+
+通过分析现有研究中存在的不足，
+为后续章节提出的两项研究创新提供了研究动机。
+
+第~\ref{Chapter_3}~章将介绍第一项研究创新，
+包括所提出的总体框架、数学建模、算法设计、
+实验结果及分析。
+
+
+% ============================================================================
+% End of Chapter 2
+% 第二章结束
+% ============================================================================

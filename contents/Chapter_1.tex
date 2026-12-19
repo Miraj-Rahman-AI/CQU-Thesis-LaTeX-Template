@@ -1,0 +1,994 @@
+% ============================================================================
+% Chapter 1: Introduction
+% ============================================================================
+%
+% This chapter demonstrates bilingual academic thesis writing
+% using English and Chinese within the same LaTeX document.
+%
+% 本章演示如何在同一份 LaTeX 文档中使用中英文进行学术论文写作。
+%
+% IMPORTANT INSTRUCTIONS / 重要使用说明
+%
+% 1. This template supports English and Chinese typesetting.
+%    本模板支持中文和英文排版。
+%
+% 2. Both languages are included for demonstration purposes.
+%    以下同时展示中英文内容，仅用于演示排版效果。
+%
+% 3. Students are not required to write every paragraph
+%    in both languages.
+%    学生无需使用两种语言重复撰写每一个段落。
+%
+% 4. Select the appropriate language according to the requirements
+%    of your college, department, and degree program.
+%    请根据所在学院、系及学位项目的要求选择适当的写作语言。
+%
+% 5. Chapter, section, and subsection titles are written in English
+%    in this example.
+%    本示例中的章、节及小节标题均使用英文。
+%
+% 6. Replace all example content, figures, and references
+%    with your own research materials.
+%    请将所有示例内容、图片及参考文献替换为您自己的研究材料。
+%
+% 7. Compile the document using XeLaTeX.
+%    请使用 XeLaTeX 编译文档。
+%
+% ============================================================================
+
+
+\chapter{Introduction}
+\label{Chapter_1}
+
+
+% ============================================================================
+% Section 1.1: Research Background
+% ============================================================================
+%
+% Introduce the research background, existing problems,
+% and motivation for conducting the research.
+%
+% 介绍研究背景、现有问题以及开展本研究的动机。
+% ============================================================================
+
+\section{Research Background}
+\label{sec:research_background}
+
+
+% ----------------------------------------------------------------------------
+% Example 1: English Academic Writing
+% 示例1：英文学术写作
+% ----------------------------------------------------------------------------
+
+With the rapid development of artificial intelligence (AI),
+large language models (LLMs) have demonstrated considerable
+potential in natural language processing, intelligent
+decision-making, and automated task execution
+\cite{Ouyang2022InstructGPT,Chung2024ScalingInstructionFinetunedModels,
+	Wang2024LLMAgentsSurvey}.
+
+Recent advances in reasoning and retrieval-augmented generation
+have further expanded the capabilities of intelligent systems
+\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts,
+	Lewis2020RAG,Jiang2023ActiveRAG}.
+
+However, challenges related to reliability, safety,
+and generalization continue to influence their practical
+deployment~\cite{NIST2023AIRMF,Wang2023DecodingTrust,
+	Liang2023HELM}.
+
+Therefore, this research investigates methods for developing
+more reliable and trustworthy intelligent systems.
+
+
+% ----------------------------------------------------------------------------
+% Example 2: Chinese Academic Writing
+% 示例2：中文学术写作
+% ----------------------------------------------------------------------------
+
+随着人工智能（Artificial Intelligence, AI）技术的快速发展，
+大语言模型（Large Language Models, LLMs）在自然语言处理、
+智能决策以及自动化任务执行等领域展现出了巨大的应用潜力
+\cite{Ouyang2022InstructGPT,Chung2024ScalingInstructionFinetunedModels,
+	Wang2024LLMAgentsSurvey}。
+
+近年来，推理技术和检索增强生成技术的发展进一步拓展了
+智能系统的应用能力
+\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts,
+	Lewis2020RAG,Jiang2023ActiveRAG}。
+
+然而，可靠性、安全性以及泛化能力等方面的问题
+仍然影响着这些系统的实际部署
+\cite{NIST2023AIRMF,Wang2023DecodingTrust,
+	Liang2023HELM}。
+
+因此，本研究旨在探索构建更加可靠、
+可信的智能系统的方法。
+
+
+% ============================================================================
+% Example 3: Academic Citation Instructions
+% 示例3：学术参考文献引用说明
+% ============================================================================
+%
+% All bibliography entries should be stored in ref/refs.bib.
+% 所有参考文献条目应保存在 ref/refs.bib 文件中。
+%
+% ---------------------------------------------------------------------------
+% Single citation / 单篇文献引用
+% ---------------------------------------------------------------------------
+%
+% \cite{Ouyang2022InstructGPT}
+%
+% ---------------------------------------------------------------------------
+% Multiple citations / 多篇文献引用
+% ---------------------------------------------------------------------------
+%
+% \cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}
+%
+% ---------------------------------------------------------------------------
+% English citation example / 英文引用示例
+% ---------------------------------------------------------------------------
+%
+% Previous studies have investigated this problem
+% \cite{Wang2023DecodingTrust}.
+%
+% ---------------------------------------------------------------------------
+% Chinese citation example / 中文引用示例
+% ---------------------------------------------------------------------------
+%
+% 已有研究对该问题进行了深入探讨
+% \cite{Wang2023DecodingTrust}。
+%
+% Multiple citations should be separated by commas.
+% 多个参考文献引用键之间应使用英文逗号分隔。
+%
+% Citation numbers are automatically generated by BibTeX.
+% 参考文献编号由 BibTeX 自动生成。
+%
+% Repeated citations use the same bibliography entry.
+% 重复引用同一篇文献时，将使用相同的参考文献条目。
+% ============================================================================
+
+
+% ============================================================================
+% Section 1.2: Research Progress and Motivation
+% ============================================================================
+%
+% Review representative research directions and identify
+% existing limitations.
+%
+% 总结具有代表性的研究方向，并分析现有研究的局限性。
+% ============================================================================
+
+\section{Research Progress and Motivation}
+\label{sec:research_progress_motivation}
+
+% English version / 英文版本
+
+This section reviews representative research developments,
+existing methodologies, and their limitations.
+
+% Chinese version / 中文版本
+
+本节主要介绍具有代表性的研究进展、
+现有研究方法及其局限性。
+
+
+% ----------------------------------------------------------------------------
+% Research Direction 1
+% 研究方向1
+% ----------------------------------------------------------------------------
+
+\subsection{Data Preprocessing}
+\label{subsec:background_preprocessing}
+
+% English version / 英文版本
+
+Data preparation is an important component of intelligent
+system development. The construction and selection of
+instruction datasets influence model training and
+evaluation~\cite{Ouyang2022InstructGPT,
+	Chung2024ScalingInstructionFinetunedModels}.
+
+Retrieval and contextual information processing also
+influence the quality of generated responses
+\cite{Lewis2020RAG,Jiang2023ActiveRAG,Liu2024LostMiddle}.
+
+% Chinese version / 中文版本
+
+数据准备是智能系统开发过程中的重要组成部分。
+指令数据集的构建与选择会影响模型的训练和评估
+\cite{Ouyang2022InstructGPT,
+	Chung2024ScalingInstructionFinetunedModels}。
+
+检索技术和上下文信息处理同样会影响模型生成响应的质量
+\cite{Lewis2020RAG,Jiang2023ActiveRAG,Liu2024LostMiddle}。
+
+
+% ----------------------------------------------------------------------------
+% Research Direction 2
+% 研究方向2
+% ----------------------------------------------------------------------------
+
+\subsection{Model Development}
+\label{subsec:background_model_development}
+
+% English version / 英文版本
+
+Recent developments in artificial intelligence have
+extended language models toward multimodal understanding
+and autonomous task execution
+\cite{Radford2021CLIP,Liu2023VisualInstructionTuning,
+	Dai2023InstructBLIP,Wang2024LLMAgentsSurvey}.
+
+Structured reasoning methods have also been investigated
+to improve complex problem-solving capabilities
+\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}.
+
+% Chinese version / 中文版本
+
+近年来，人工智能技术的发展推动了语言模型向
+多模态理解和自主任务执行方向发展
+\cite{Radford2021CLIP,Liu2023VisualInstructionTuning,
+	Dai2023InstructBLIP,Wang2024LLMAgentsSurvey}。
+
+已有研究还探索了结构化推理方法，
+以提高模型解决复杂问题的能力
+\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}。
+
+
+% ----------------------------------------------------------------------------
+% Research Direction 3
+% 研究方向3
+% ----------------------------------------------------------------------------
+
+\subsection{Parameter Optimization}
+\label{subsec:background_optimization}
+
+% English version / 英文版本
+
+Model optimization aims to improve performance by adjusting
+model parameters according to predefined learning objectives.
+
+Representative approaches include reinforcement learning
+from human feedback (RLHF), direct preference optimization
+(DPO), and safety-oriented preference learning
+\cite{Ouyang2022InstructGPT,Rafailov2023DPO,
+	Dai2024SafeRLHF}.
+
+% Chinese version / 中文版本
+
+模型优化旨在根据预先定义的学习目标调整模型参数，
+从而改善模型性能。
+
+具有代表性的方法包括基于人类反馈的强化学习（RLHF）、
+直接偏好优化（DPO）以及面向安全性的偏好学习
+\cite{Ouyang2022InstructGPT,Rafailov2023DPO,
+	Dai2024SafeRLHF}。
+
+
+% ----------------------------------------------------------------------------
+% Research Direction 4
+% 研究方向4
+% ----------------------------------------------------------------------------
+
+\subsection{Performance Evaluation}
+\label{subsec:background_evaluation}
+
+% English version / 英文版本
+
+Performance evaluation provides a systematic approach
+to measuring model capabilities, reliability, and safety.
+
+Existing evaluation frameworks examine multiple dimensions
+of model behavior, including trustworthiness, robustness,
+and task performance
+\cite{Liang2023HELM,Wang2023DecodingTrust,
+	Mazeika2024HarmBench}.
+
+% Chinese version / 中文版本
+
+性能评估为衡量模型能力、可靠性和安全性
+提供了系统化的方法。
+
+现有评价框架从可信性、鲁棒性以及任务执行性能等
+多个维度分析模型行为
+\cite{Liang2023HELM,Wang2023DecodingTrust,
+	Mazeika2024HarmBench}。
+
+
+% ----------------------------------------------------------------------------
+% Research Gaps and Motivation
+% 研究不足与研究动机
+% ----------------------------------------------------------------------------
+
+\subsection{Research Gaps and Motivation}
+\label{subsec:research_gaps}
+
+% English version / 英文版本
+
+Despite recent progress, intelligent systems continue
+to face challenges related to safety alignment,
+external information processing, and autonomous
+decision-making~\cite{Wei2023Jailbroken,
+	Deng2025AIAgentsUnderThreat,Greshake2023IndirectPromptInjection}.
+
+Table~\ref{tab:research_progress_gap} summarizes the research
+directions, existing methods, potential limitations,
+and corresponding research motivations.
+
+% Chinese version / 中文版本
+
+尽管近年来相关研究取得了显著进展，
+智能系统在安全对齐、外部信息处理以及自主决策等方面
+仍然面临诸多挑战
+\cite{Wei2023Jailbroken,Deng2025AIAgentsUnderThreat,
+	Greshake2023IndirectPromptInjection}。
+
+表~\ref{tab:research_progress_gap} 总结了主要研究方向、
+现有研究方法、潜在局限性以及相应的研究动机。
+
+
+% ============================================================================
+% Example 4: Bilingual Academic Table
+% 示例4：中英文双语学术表格
+% ============================================================================
+%
+% Required packages / 所需宏包：
+%
+% \usepackage{booktabs}
+% \usepackage{tabularx}
+% \usepackage{array}
+%
+% The following table demonstrates bilingual table contents
+% and academic citations within table cells.
+%
+% 下列表格演示中英文双语表格内容以及表格内部的文献引用。
+%
+% \toprule       Top horizontal line / 顶部横线
+% \midrule       Middle horizontal line / 中间横线
+% \bottomrule    Bottom horizontal line / 底部横线
+%
+% \newline inserts a line break inside a table cell.
+% \newline 用于在表格单元格内部换行。
+%
+% Keep only the required language for your final thesis.
+% 正式论文中请仅保留所需的语言。
+% ============================================================================
+
+\begin{table}[htbp]
+	
+	\centering
+	
+	% Bilingual table caption.
+	% 中英文双语表格标题。
+	
+	\caption{Research progress, limitations, and motivation.}
+	
+	\label{tab:research_progress_gap}
+	
+	% Adjust horizontal spacing.
+	% 调整水平间距。
+	\setlength{\tabcolsep}{4pt}
+	
+	% Adjust vertical spacing.
+	% 调整垂直间距。
+	\renewcommand{\arraystretch}{1.2}
+	
+	\small
+	
+	\begin{tabularx}{\textwidth}{
+			@{}
+			>{\raggedright\arraybackslash}X
+			>{\raggedright\arraybackslash}X
+			>{\raggedright\arraybackslash}X
+			>{\raggedright\arraybackslash}X
+			@{}
+		}
+		
+		\toprule
+		
+		\textbf{Research Direction}
+		\newline
+		\textbf{研究方向}
+		
+		& \textbf{Existing Methods}
+		\newline
+		\textbf{现有方法}
+		
+		& \textbf{Limitations}
+		\newline
+		\textbf{局限性}
+		
+		& \textbf{Motivation}
+		\newline
+		\textbf{研究动机} \\
+		
+		\midrule
+		
+		Data processing
+		\newline
+		数据处理
+		
+		& Retrieval methods
+		\newline
+		检索方法
+		\cite{Lewis2020RAG}
+		
+		& Context limitations
+		\newline
+		上下文限制
+		
+		& Improve reliability
+		\newline
+		提高可靠性 \\
+		
+		\addlinespace
+		
+		Model development
+		\newline
+		模型构建
+		
+		& Language models
+		\newline
+		语言模型
+		\cite{Ouyang2022InstructGPT}
+		
+		& Model complexity
+		\newline
+		模型复杂度
+		
+		& Improve efficiency
+		\newline
+		提高效率 \\
+		
+		\addlinespace
+		
+		Model optimization
+		\newline
+		模型优化
+		
+		& Preference learning
+		\newline
+		偏好学习
+		\cite{Rafailov2023DPO}
+		
+		& Preference variation
+		\newline
+		偏好差异
+		
+		& Improve alignment
+		\newline
+		改善对齐效果 \\
+		
+		\addlinespace
+		
+		Performance evaluation
+		\newline
+		性能评估
+		
+		& Evaluation benchmarks
+		\newline
+		评价基准
+		\cite{Liang2023HELM}
+		
+		& Evaluation coverage
+		\newline
+		评价覆盖范围
+		
+		& Evaluate robustness
+		\newline
+		评估鲁棒性 \\
+		
+		\bottomrule
+		
+	\end{tabularx}
+	
+\end{table}
+
+
+% ============================================================================
+% Section 1.3: Research Significance and Key Challenges
+% ============================================================================
+%
+% Describe the theoretical significance, practical value,
+% and principal research challenges.
+%
+% 介绍研究的理论意义、实际应用价值及主要研究挑战。
+% ============================================================================
+
+\section{Research Significance and Key Challenges}
+\label{sec:research_significance}
+
+% English version / 英文版本
+
+The development of trustworthy intelligent systems requires
+consideration of reliability, safety, and responsible
+decision-making~\cite{NIST2023AIRMF,Wang2023DecodingTrust}.
+
+Figure~\ref{Figure:1_1} illustrates the principal research
+challenges addressed in this thesis.
+
+% Chinese version / 中文版本
+
+可信智能系统的开发需要综合考虑可靠性、
+安全性以及负责任的决策能力
+\cite{NIST2023AIRMF,Wang2023DecodingTrust}。
+
+图~\ref{Figure:1_1} 展示了本论文所研究的主要挑战。
+
+
+% ============================================================================
+% Example 5: Inserting a Bilingual Figure Caption
+% 示例5：插入中英文双语图片标题
+% ============================================================================
+%
+% Recommended image formats / 推荐图片格式：
+%
+% PDF  - Vector graphics / 矢量图
+% PNG  - Lossless images / 无损图片
+% JPG  - Photographs / 照片
+%
+% Figure placement / 图片位置：
+%
+% h = Here / 当前位置
+% t = Top / 页面顶部
+% b = Bottom / 页面底部
+% p = Floating page / 独立浮动页面
+%
+% Replace the image path with your own research figure.
+% 请将图片路径替换为您自己的研究图片。
+% ============================================================================
+
+\begin{figure}[htbp]
+	
+	\centering
+	
+	% Insert a full-width figure.
+	% 插入与正文等宽的图片。
+	
+	\includegraphics[width=\textwidth]
+	{figures/Research significance and key challenges_cropped.pdf}
+	
+	% English and Chinese figure caption.
+	% 中英文双语图片标题。
+	
+	\caption{Research significance and principal challenges.}
+	
+	\label{Figure:1_1}
+	
+\end{figure}
+
+
+% ============================================================================
+% Example 6: Bilingual Numbered List
+% 示例6：中英文双语编号列表
+% ============================================================================
+
+\subsection{Key Research Challenges}
+\label{subsec:key_research_challenges}
+
+% English version / 英文版本
+
+This research addresses three principal challenges.
+
+% Chinese version / 中文版本
+
+本研究主要关注以下三个关键挑战。
+
+\begin{enumerate}
+	
+	% Challenge 1 / 挑战1
+	
+	\item \textbf{Data Quality and Reliability.}
+	
+	External information and retrieval quality may influence
+	the reliability of generated responses
+	\cite{Lewis2020RAG,Liu2024LostMiddle}.
+	
+	\textbf{数据质量与可靠性。}
+	
+	外部信息和检索质量可能影响模型生成响应的可靠性
+	\cite{Lewis2020RAG,Liu2024LostMiddle}。
+	
+	
+	% Challenge 2 / 挑战2
+	
+	\item \textbf{Computational Efficiency.}
+	
+	Multi-step reasoning and structured search introduce
+	additional computational requirements
+	\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}.
+	
+	\textbf{计算效率。}
+	
+	多步推理和结构化搜索会引入额外的计算资源需求
+	\cite{Wei2022ChainOfThought,Yao2023TreeOfThoughts}。
+	
+	
+	% Challenge 3 / 挑战3
+	
+	\item \textbf{Model Safety and Generalization.}
+	
+	Model behavior may vary across different tasks,
+	input distributions, and evaluation environments
+	\cite{Liang2023HELM,Mazeika2024HarmBench,
+		Jiang2024WildTeaming}.
+	
+	\textbf{模型安全性与泛化能力。}
+	
+	模型行为可能随着任务类型、输入分布以及评价环境的变化
+	而发生改变
+	\cite{Liang2023HELM,Mazeika2024HarmBench,
+		Jiang2024WildTeaming}。
+	
+\end{enumerate}
+
+
+% ----------------------------------------------------------------------------
+% Theoretical implications / 理论意义
+% ----------------------------------------------------------------------------
+
+\subsection{Theoretical Significance}
+\label{subsec:theoretical_significance}
+
+% English version / 英文版本
+
+This research investigates the relationships among reasoning
+capabilities, model alignment, and intelligent system behavior,
+building on existing research in these areas
+\cite{Wei2022ChainOfThought,Ouyang2022InstructGPT,
+	Rafailov2023DPO}.
+
+% Chinese version / 中文版本
+
+本研究在已有相关研究的基础上，
+进一步探讨推理能力、模型对齐与智能系统行为之间的关系
+\cite{Wei2022ChainOfThought,Ouyang2022InstructGPT,
+	Rafailov2023DPO}。
+
+
+% ----------------------------------------------------------------------------
+% Practical implications / 实际应用意义
+% ----------------------------------------------------------------------------
+
+\subsection{Practical Significance}
+\label{subsec:practical_significance}
+
+% English version / 英文版本
+
+The proposed research aims to support the development
+and evaluation of reliable intelligent applications,
+including autonomous agents and decision-support systems
+\cite{Wang2024LLMAgentsSurvey,Deng2025AIAgentsUnderThreat}.
+
+% Chinese version / 中文版本
+
+本研究旨在为可靠智能应用的开发与评估提供支持，
+包括自主智能体和智能决策支持系统
+\cite{Wang2024LLMAgentsSurvey,Deng2025AIAgentsUnderThreat}。
+
+
+% ============================================================================
+% Section 1.4: Research Objectives and Main Contributions
+% ============================================================================
+%
+% This template demonstrates a thesis containing two research
+% innovations, presented in Chapters 3 and 4 respectively.
+%
+% 本模板演示包含两项研究创新的学位论文结构，
+% 分别在第三章和第四章中进行介绍。
+%
+% Each innovation should have its own research motivation,
+% framework, methodology, experiments, and results.
+%
+% 每项研究创新均应包含独立的研究动机、总体框架、
+% 研究方法、实验设计及实验结果。
+%
+% Students from other colleges or degree programs may adjust
+% the number and organization of research contributions.
+%
+% 其他学院或学位项目的学生可根据实际要求调整
+% 研究创新的数量及组织结构。
+% ============================================================================
+
+\section{Research Objectives and Main Contributions}
+\label{sec:objectives_contributions}
+
+% English version / 英文版本
+
+Existing studies have investigated both language model
+alignment and intelligent agent safety
+\cite{Dai2024SafeRLHF,Wang2024LLMAgentsSurvey,
+	xiang2025guardagent,an2025ipiguard}.
+
+Building on these research directions, this thesis considers
+two complementary research innovations.
+
+Figure~\ref{Figure:1_2} illustrates the relationships between
+the research objectives and principal contributions.
+
+% Chinese version / 中文版本
+
+已有研究分别探讨了语言模型对齐和智能体安全性问题
+\cite{Dai2024SafeRLHF,Wang2024LLMAgentsSurvey,
+	xiang2025guardagent,an2025ipiguard}。
+
+基于上述研究方向，本论文提出了两项相互补充的研究创新。
+
+图~\ref{Figure:1_2} 展示了研究目标与主要研究贡献之间的关系。
+
+
+% ============================================================================
+% Example 7: Research Contribution Figure
+% 示例7：研究贡献框架图
+% ============================================================================
+%
+% Figure width settings / 图片宽度设置：
+%
+% 0.6\textwidth = 60% of text width / 正文宽度的60%
+% 0.8\textwidth = 80% of text width / 正文宽度的80%
+% 1.0\textwidth = Full text width / 正文全部宽度
+%
+% Always place \label after \caption.
+% 请始终将 \label 放在 \caption 之后。
+% ============================================================================
+
+\begin{figure}[htbp]
+	
+	\centering
+	
+	% Insert the research contribution framework.
+	% 插入研究贡献框架图。
+	
+	\includegraphics[width=\textwidth]
+	{figures/Chapter 1 main contribution_cropped.pdf}
+	
+	% Bilingual figure caption.
+	% 中英文双语图片标题。
+	
+	\caption{研究目标与主要贡献。}
+	
+	\label{Figure:1_2}
+	
+\end{figure}
+
+
+% ----------------------------------------------------------------------------
+% Research objectives / 研究目标
+% ----------------------------------------------------------------------------
+
+\subsection{Research Objectives}
+\label{subsec:research_objectives}
+
+% English version / 英文版本
+
+The main research objectives are summarized below.
+
+% Chinese version / 中文版本
+
+本论文的主要研究目标如下。
+
+\begin{enumerate}
+	
+	% Objective 1 / 目标1
+	
+	\item Investigate existing research methodologies
+	and identify their limitations.
+	
+	分析现有研究方法，并明确其局限性。
+	
+	
+	% Objective 2 / 目标2
+	
+	\item Develop an adaptive reasoning method for
+	improving response-level safety.
+	
+	研究一种自适应推理方法，以提高响应层面的安全性。
+	
+	
+	% Objective 3 / 目标3
+	
+	\item Develop a runtime safety control method for
+	intelligent agents.
+	
+	研究一种面向智能体的运行时安全控制方法。
+	
+	
+	% Objective 4 / 目标4
+	
+	\item Evaluate both research innovations through
+	independent comparative experiments.
+	
+	通过独立的对比实验评估两项研究创新的有效性。
+	
+\end{enumerate}
+
+
+% ----------------------------------------------------------------------------
+% Main research contributions / 主要研究贡献
+% ----------------------------------------------------------------------------
+%
+% Replace these examples with your actual research achievements.
+% 请将以下示例替换为您的实际研究成果。
+%
+% Avoid claiming experimental improvements without verified results.
+% 在缺乏真实实验结果的情况下，请勿声称方法取得了性能提升。
+% ----------------------------------------------------------------------------
+
+\subsection{Main Contributions}
+\label{subsec:main_contributions}
+
+% English version / 英文版本
+
+The principal contributions of this thesis are summarized
+as follows.
+
+% Chinese version / 中文版本
+
+本论文的主要研究贡献概括如下。
+
+\begin{enumerate}
+	
+	% First research innovation / 第一项研究创新
+	
+	\item \textbf{Adaptive Reasoning for Safety Alignment.}
+	
+	A structured reasoning framework is developed to
+	evaluate candidate responses and support safety-aware
+	response selection.
+	
+	\textbf{面向安全对齐的自适应推理方法。}
+	
+	本研究构建了一种结构化推理框架，
+	用于评估候选响应并支持具有安全意识的响应选择。
+	
+	
+	% Second research innovation / 第二项研究创新
+	
+	\item \textbf{Runtime Safety Control for Intelligent Agents.}
+	
+	A runtime control framework is developed to examine
+	permissions and evaluate proposed actions before execution.
+	
+	\textbf{面向智能体的运行时安全控制方法。}
+	
+	本研究构建了一种运行时控制框架，
+	用于在操作执行之前进行权限验证和操作评估。
+	
+	
+	% Joint research evaluation / 综合研究评估
+	
+	\item \textbf{Comprehensive Experimental Evaluation.}
+	
+	Both research innovations are examined through
+	comparative experiments, ablation studies,
+	and performance analysis.
+	
+	\textbf{综合实验评估。}
+	
+	通过对比实验、消融实验和性能分析，
+	对两项研究创新进行系统评估。
+	
+\end{enumerate}
+
+
+% ============================================================================
+% Section 1.5: Thesis Organization
+% ============================================================================
+%
+% This example follows a five-chapter master's thesis structure
+% used in the College of Computer Science, Chongqing University.
+%
+% 本示例采用重庆大学计算机学院硕士学位论文的一种五章式结构。
+%
+% Chapter 3 and Chapter 4 present two separate research innovations.
+% 第三章和第四章分别介绍两项不同的研究创新。
+%
+% Each chapter includes its own framework, methodology,
+% experimental setup, results, and analysis.
+%
+% 每一章均包含独立的总体框架、研究方法、
+% 实验设置、实验结果及分析。
+%
+% Students should modify this structure according to their
+% college and degree program requirements.
+%
+% 学生应根据所在学院及学位项目的要求调整论文结构。
+%
+% Use automatic chapter references instead of manual numbering.
+% 请使用自动章节引用，避免手动输入章节编号。
+% ============================================================================
+
+\section{Thesis Organization}
+\label{sec:thesis_organization}
+
+% English version / 英文版本
+
+This thesis is organized into five chapters.
+
+% Chinese version / 中文版本
+
+本论文共分为五章，各章节的主要内容如下。
+
+
+% ----------------------------------------------------------------------------
+% Chapter 1 / 第一章
+% ----------------------------------------------------------------------------
+
+\noindent\textbf{Chapter~\ref{Chapter_1}: Introduction.}
+
+This chapter introduces the research background,
+motivation, objectives, and main contributions.
+
+本章介绍研究背景、研究动机、研究目标及主要研究贡献。
+
+
+% ----------------------------------------------------------------------------
+% Chapter 2 / 第二章
+% ----------------------------------------------------------------------------
+
+\noindent\textbf{Chapter~\ref{Chapter_2}:
+	Related Work and Technical Foundations.}
+
+This chapter reviews theoretical foundations,
+representative research methodologies,
+and their limitations.
+
+本章介绍相关理论基础、具有代表性的研究方法
+以及现有研究的局限性。
+
+
+% ----------------------------------------------------------------------------
+% Chapter 3 / 第三章
+% ----------------------------------------------------------------------------
+
+\noindent\textbf{Chapter~\ref{Chapter_3}:
+	First Research Innovation.}
+
+This chapter presents the first research innovation,
+including its motivation, proposed framework,
+mathematical formulation, algorithm design,
+experimental setup, results, and analysis.
+
+本章介绍第一项研究创新，包括研究动机、总体框架、
+数学建模、算法设计、实验设置、实验结果及分析。
+
+
+% ----------------------------------------------------------------------------
+% Chapter 4 / 第四章
+% ----------------------------------------------------------------------------
+
+\noindent\textbf{Chapter~\ref{Chapter_4}:
+	Second Research Innovation.}
+
+This chapter presents the second research innovation,
+including its independent framework, proposed methodology,
+experimental evaluation, results, and relationship
+with the first research innovation.
+
+本章介绍第二项研究创新，包括独立的研究框架、
+所提出的研究方法、实验评估、实验结果及其与
+第一项研究创新之间的关系。
+
+
+% ----------------------------------------------------------------------------
+% Chapter 5 / 第五章
+% ----------------------------------------------------------------------------
+
+\noindent\textbf{Chapter~\ref{Chapter_5}:
+	Conclusions and Future Work.}
+
+This chapter summarizes the principal findings of both
+research innovations, discusses research limitations,
+and identifies future research directions.
+
+本章总结两项研究创新的主要研究成果，
+分析研究局限性，并提出未来研究方向。
+
+
+% ============================================================================
+% End of Chapter 1
+% 第一章结束
+% ============================================================================

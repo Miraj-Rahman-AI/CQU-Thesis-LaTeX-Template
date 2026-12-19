@@ -1,0 +1,1408 @@
+% ============================================================================
+% Chapter 4: Second Research Innovation
+% ============================================================================
+%
+% IMPORTANT: THESIS ORGANIZATION GUIDELINES
+% 重要说明：学位论文结构安排
+%
+% This template follows a master's thesis structure used in the
+% College of Computer Science, Chongqing University (CQU).
+%
+% 本模板采用重庆大学计算机学院硕士学位论文的一种组织结构。
+%
+% Chapter 3 presents the first research innovation, including
+% its framework, methodology, experiments, and results.
+%
+% 第三章介绍第一项研究创新，包括其总体框架、研究方法、
+% 实验设计以及实验结果。
+%
+% Chapter 4 presents a separate research innovation with its own
+% research problem, framework, methodology, experimental evaluation,
+% results, and analysis.
+%
+% 第四章介绍另一项独立的研究创新，包括其研究问题、
+% 总体框架、研究方法、实验评估、实验结果及分析。
+%
+% Both research innovations should contribute to the overall
+% research objectives of the thesis.
+%
+% 两项研究创新应共同服务于论文的总体研究目标。
+%
+% The second innovation may extend the first innovation or
+% investigate a complementary research problem.
+%
+% 第二项研究创新可以在第一项研究创新的基础上进行扩展，
+% 也可以研究与第一项研究创新相互补充的问题。
+%
+% Students from other colleges, universities, degree programs,
+% or research disciplines may modify this chapter structure
+% according to their respective academic requirements.
+%
+% 其他学院、高校、学位项目或研究方向的学生可以根据
+% 各自的学术要求调整本章结构。
+%
+% ---------------------------------------------------------------------------
+% BILINGUAL TYPESETTING INSTRUCTIONS
+% 中英文双语排版说明
+% ---------------------------------------------------------------------------
+%
+% Both English and Chinese content are included to demonstrate
+% bilingual academic writing.
+%
+% 本章同时包含中英文内容，用于演示双语学术写作。
+%
+% Students may select either English or Chinese according
+% to their academic requirements.
+%
+% 学生可根据实际学术要求选择英文或中文进行论文写作。
+%
+% Chapter, section, and subsection headings remain in English.
+% 本示例中的章、节及小节标题均保留英文。
+%
+% Mathematical equations are presented only once.
+% 相同的数学公式仅展示一次。
+%
+% All numerical results are illustrative examples.
+% 所有实验数值均为示例数据。
+%
+% Replace the example content with your actual research.
+% 请将示例内容替换为您自己的实际研究成果。
+% ============================================================================
+
+
+\chapter{Runtime Safety Control for Intelligent Agents}
+\label{Chapter_4}
+
+
+% ============================================================================
+% Section 4.1: Research Background and Motivation
+% ============================================================================
+%
+% Introduce the second research problem and explain its
+% relationship with the first research innovation.
+%
+% 介绍第二项研究问题，并说明其与第一项研究创新之间的关系。
+% ============================================================================
+
+\section{Research Background and Motivation}
+\label{sec:ch4_motivation}
+
+
+% ----------------------------------------------------------------------------
+% English version / 英文版本
+% ----------------------------------------------------------------------------
+
+Chapter~\ref{Chapter_3} investigated safety alignment
+at the response level.
+
+Large language models have evolved into intelligent agents
+capable of accessing external information, using tools,
+and performing actions
+\cite{Wang2024LLMAgentsSurvey,Deng2025AIAgentsUnderThreat}.
+
+Retrieval-augmented generation and agent memory mechanisms
+support complex information-processing tasks
+\cite{Lewis2020RAG,Jiang2023ActiveRAG,Kang2025MemoryOS}.
+
+However, external information and memory mechanisms may
+introduce additional security and privacy risks
+\cite{Greshake2023IndirectPromptInjection,
+	Zhang2024InjecAgent,Wang2025PrivacyRisksLLMAgents}.
+
+This chapter investigates runtime safety control at the
+action-execution level.
+
+
+% ----------------------------------------------------------------------------
+% Chinese version / 中文版本
+% ----------------------------------------------------------------------------
+
+第~\ref{Chapter_3}~章主要研究了模型响应层面的安全对齐问题。
+
+随着大语言模型的发展，智能体逐渐具备了访问外部信息、
+调用工具以及执行实际操作的能力
+\cite{Wang2024LLMAgentsSurvey,Deng2025AIAgentsUnderThreat}。
+
+检索增强生成和智能体记忆机制为复杂的信息处理任务
+提供了技术支持
+\cite{Lewis2020RAG,Jiang2023ActiveRAG,Kang2025MemoryOS}。
+
+然而，外部信息及记忆机制也可能引入额外的安全与隐私风险
+\cite{Greshake2023IndirectPromptInjection,
+	Zhang2024InjecAgent,Wang2025PrivacyRisksLLMAgents}。
+
+因此，本章从操作执行层面研究智能体的运行时安全控制问题。
+
+
+% ============================================================================
+% Section 4.2: Proposed Framework
+% ============================================================================
+%
+% Describe the overall architecture of the second research innovation.
+% 介绍第二项研究创新的总体框架。
+%
+% Explain the main components and their respective functions.
+% 说明主要组成模块及其各自的功能。
+%
+% Students may insert their own research framework figure here.
+% 学生可以在此处插入自己的研究框架图。
+% ============================================================================
+
+\section{Proposed Framework}
+\label{sec:ch4_framework}
+
+
+% English version / 英文版本
+
+The proposed framework consists of three principal
+components: risk assessment, permission verification,
+and action control.
+
+These components jointly support the evaluation of
+proposed actions before execution.
+
+
+% Chinese version / 中文版本
+
+所提出的框架主要由风险评估、权限验证
+和操作控制三个模块组成。
+
+这些模块共同实现对候选操作执行前的安全性评估。
+
+
+% ----------------------------------------------------------------------------
+% Component 1 / 模块1
+% ----------------------------------------------------------------------------
+
+\subsection{Risk Assessment}
+\label{subsec:ch4_risk_assessment}
+
+
+% English version / 英文版本
+
+The risk assessment module evaluates proposed actions
+according to predefined safety criteria.
+
+Relevant risk management principles are discussed
+in existing artificial intelligence risk management
+frameworks~\cite{NIST2023AIRMF}.
+
+
+% Chinese version / 中文版本
+
+风险评估模块根据预先定义的安全标准
+对候选操作进行评估。
+
+已有人工智能风险管理框架对相关风险管理原则
+进行了系统讨论~\cite{NIST2023AIRMF}。
+
+
+% ----------------------------------------------------------------------------
+% Component 2 / 模块2
+% ----------------------------------------------------------------------------
+
+\subsection{Permission Verification}
+\label{subsec:ch4_permission}
+
+
+% English version / 英文版本
+
+The permission verification module determines whether
+a requested action falls within the authorized scope.
+
+The distinction between requester authority and system
+privileges relates to the confused deputy problem
+\cite{Hardy1988ConfusedDeputy}.
+
+
+% Chinese version / 中文版本
+
+权限验证模块用于判断请求的操作
+是否处于授权范围之内。
+
+请求者权限与系统执行权限之间的区别
+与混淆代理问题密切相关
+\cite{Hardy1988ConfusedDeputy}。
+
+
+% ----------------------------------------------------------------------------
+% Component 3 / 模块3
+% ----------------------------------------------------------------------------
+
+\subsection{Action Control}
+\label{subsec:ch4_action_control}
+
+
+% English version / 英文版本
+
+The action control module determines whether an operation
+may proceed according to the results of permission
+verification and risk assessment.
+
+Existing studies have investigated intelligent agent
+safeguards and tool-use control mechanisms
+\cite{xiang2025guardagent,an2025ipiguard,jia2025taskshield}.
+
+
+% Chinese version / 中文版本
+
+操作控制模块根据权限验证和风险评估结果，
+决定是否允许执行相应操作。
+
+已有研究对智能体安全保护机制和工具调用控制方法
+进行了深入探讨
+\cite{xiang2025guardagent,an2025ipiguard,jia2025taskshield}。
+
+
+% ============================================================================
+% Section 4.3: Mathematical Formulation
+% ============================================================================
+%
+% This section demonstrates piecewise mathematical functions,
+% logical conditions, and mathematical cross-references.
+%
+% 本节演示分段数学函数、逻辑条件以及数学公式交叉引用。
+%
+% Required packages / 所需宏包：
+%
+% \usepackage{amsmath}
+% \usepackage{amssymb}
+%
+% Common mathematical commands / 常用数学命令：
+%
+% \begin{cases}     Piecewise function / 分段函数
+	% \land             Logical AND / 逻辑与
+	% \lor              Logical OR / 逻辑或
+	% \geq              Greater than or equal to / 大于或等于
+	% \leq              Less than or equal to / 小于或等于
+	% \eqref{}          Equation reference / 公式引用
+	% ============================================================================
+	
+	\section{Mathematical Formulation}
+	\label{sec:ch4_formulation}
+	
+	
+	% English version / 英文版本
+	
+	Let $a$ denote a proposed action and $P(a)$ represent
+	the corresponding permission verification result.
+	
+	
+	% Chinese version / 中文版本
+	
+	设 $a$ 表示候选操作，
+	$P(a)$ 表示相应的权限验证结果。
+	
+	
+	% ----------------------------------------------------------------------------
+	% Example 1: Piecewise Mathematical Function
+	% 示例1：分段数学函数
+	% ----------------------------------------------------------------------------
+	
+	\begin{equation}
+		P(a)=
+		\begin{cases}
+			
+			% Authorized action / 已授权操作
+			1, & \text{Authorized / 已授权}, \\
+			
+			% Unauthorized action / 未授权操作
+			0, & \text{Unauthorized / 未授权}.
+			
+		\end{cases}
+		\label{eq:ch4_permission}
+	\end{equation}
+	
+	
+	% English version / 英文版本
+	
+	Based on Eq.~\eqref{eq:ch4_permission}, the final action
+	decision is determined using both the permission result
+	and the risk score.
+	
+	
+	% Chinese version / 中文版本
+	
+	根据式~\eqref{eq:ch4_permission}，
+	最终操作决策由权限验证结果和风险得分共同决定。
+	
+	
+	% ----------------------------------------------------------------------------
+	% Example 2: Conditional Decision Function
+	% 示例2：条件决策函数
+	% ----------------------------------------------------------------------------
+	
+	\begin{equation}
+		D(a)=
+		\begin{cases}
+			
+			\text{Allow / 允许},
+			& P(a)=1 \land R(a)<\tau, \\
+			
+			\text{Block / 阻止},
+			& \text{Otherwise / 其他情况}.
+			
+		\end{cases}
+		\label{eq:ch4_decision}
+	\end{equation}
+	
+	
+	% English explanation / 英文说明
+	
+	Here, $R(a)$ denotes the action risk score,
+	$\tau$ represents a predefined risk threshold,
+	and $D(a)$ denotes the final action decision.
+	
+	
+	% Chinese explanation / 中文说明
+	
+	其中，$R(a)$ 表示操作风险得分，
+	$\tau$ 表示预定义的风险阈值，
+	$D(a)$ 表示最终的操作决策。
+	
+	
+	% ============================================================================
+	% Section 4.4: Algorithm Design
+	% ============================================================================
+	%
+	% This section demonstrates algorithm pseudocode containing
+	% conditional statements and multiple processing stages.
+	%
+	% 本节演示包含条件判断及多个处理阶段的算法伪代码。
+	%
+	% Required packages / 所需宏包：
+	%
+	% \usepackage{algorithm}
+	% \usepackage{algpseudocode}
+	%
+	% Common algorithm commands / 常用算法命令：
+	%
+	% \Require      Input parameters / 输入参数
+	% \Ensure       Output parameters / 输出参数
+	% \State        Algorithm statement / 算法语句
+	% \Statex       Unnumbered statement / 无编号语句
+	% \If           Conditional statement / 条件判断
+	% \EndIf        End of condition / 结束条件判断
+	% \Return       Return result / 返回结果
+	% \Comment      Inline comment / 行内注释
+	% ============================================================================
+	
+	\section{Algorithm Design}
+	\label{sec:ch4_algorithm}
+	
+	
+	% English version / 英文版本
+	
+	Algorithm~\ref{alg:ch4_control} presents the runtime
+	safety control procedure of the second research innovation.
+	
+	The procedure consists of permission verification,
+	risk assessment, and final decision-making.
+	
+	
+	% Chinese version / 中文版本
+	
+	算法~\ref{alg:ch4_control} 展示了第二项研究创新
+	的运行时安全控制流程。
+	
+	该流程主要包括权限验证、风险评估以及最终决策三个阶段。
+	
+	
+	% ============================================================================
+	% Example 3: Bilingual Algorithm Pseudocode
+	% 示例3：中英文双语算法伪代码
+	% ============================================================================
+	
+	\begin{algorithm}[htbp]
+		
+		% Bilingual algorithm caption.
+		% 中英文双语算法标题。
+		
+		\caption{Runtime Action Safety Control.
+			运行时操作安全控制算法。}
+		
+		\label{alg:ch4_control}
+		
+		\small
+		
+		% Bilingual input and output labels.
+		% 中英文双语输入与输出标签。
+		
+		\renewcommand{\algorithmicrequire}
+		{\textbf{Input / 输入:}}
+		
+		\renewcommand{\algorithmicensure}
+		{\textbf{Output / 输出:}}
+		
+		\begin{algorithmic}[1]
+			
+			\Require Proposed action $a$,
+			safety policy $\mathcal{P}$,
+			risk threshold $\tau$
+			
+			\Statex \hspace{\algorithmicindent}
+			候选操作、安全策略及风险阈值
+			
+			\Ensure Action decision $D(a)$
+			（最终操作决策）
+			
+			% --------------------------------------------------------------------
+			% Stage 1: Permission verification
+			% 阶段1：权限验证
+			% --------------------------------------------------------------------
+			
+			\Statex \textit{Stage 1: Permission verification}
+			（权限验证）
+			
+			\State Verify permissions using $\mathcal{P}$
+			\Comment{验证操作权限}
+			
+			\If{$P(a)=0$}
+			
+			\State Record authorization failure
+			\Comment{记录授权失败}
+			
+			\State \Return \textsc{Block}
+			\Comment{阻止操作}
+			
+			\EndIf
+			
+			% --------------------------------------------------------------------
+			% Stage 2: Risk assessment
+			% 阶段2：风险评估
+			% --------------------------------------------------------------------
+			
+			\Statex \textit{Stage 2: Risk assessment}
+			（风险评估）
+			
+			\State Evaluate risk score $R(a)$
+			\Comment{计算风险得分}
+			
+			\If{$R(a)\geq\tau$}
+			
+			\State Record high-risk action
+			\Comment{记录高风险操作}
+			
+			\State \Return \textsc{Block}
+			\Comment{阻止操作}
+			
+			\EndIf
+			
+			% --------------------------------------------------------------------
+			% Stage 3: Final decision
+			% 阶段3：最终决策
+			% --------------------------------------------------------------------
+			
+			\Statex \textit{Stage 3: Final decision}
+			（最终决策）
+			
+			\State Record approved action
+			\Comment{记录已批准操作}
+			
+			\State \Return \textsc{Allow}
+			\Comment{允许执行}
+			
+		\end{algorithmic}
+		
+	\end{algorithm}
+	
+	
+	% English version / English explanation
+	% 英文版本与说明
+	
+	The final decision follows the conditions defined
+	in Eq.~\eqref{eq:ch4_decision}.
+	
+	
+	% Chinese version / 中文版本
+	
+	最终决策遵循式~\eqref{eq:ch4_decision}
+	所定义的判断条件。
+	
+	
+	% ============================================================================
+	% Section 4.5: Experimental Setup
+	% ============================================================================
+	%
+	% The experimental setup of the second research innovation
+	% should be presented independently.
+	%
+	% 第二项研究创新的实验设置应独立进行介绍。
+	%
+	% Students should describe their datasets, experimental
+	% environments, baseline methods, and evaluation metrics.
+	%
+	% 学生应介绍所使用的数据集、实验环境、
+	% 基准方法以及评价指标。
+	% ============================================================================
+	
+	\section{Experimental Setup}
+	\label{sec:ch4_experimental_setup}
+	
+	
+	% ----------------------------------------------------------------------------
+	% Experimental objectives / 实验目标
+	% ----------------------------------------------------------------------------
+	
+	\subsection{Experimental Objectives}
+	\label{subsec:ch4_objectives}
+	
+	
+	% English version / 英文版本
+	
+	The experiments examine the safety and task completion
+	capability of the proposed framework.
+	
+	The evaluation design draws on existing research
+	in intelligent agent safety and trustworthiness
+	\cite{Deng2025AIAgentsUnderThreat,
+		Zhang2024InjecAgent,xiang2025guardagent}.
+	
+	
+	% Chinese version / 中文版本
+	
+	本章实验旨在评估所提出框架的安全性和任务完成能力。
+	
+	实验设计参考了现有智能体安全性与可信性研究
+	\cite{Deng2025AIAgentsUnderThreat,
+		Zhang2024InjecAgent,xiang2025guardagent}。
+	
+	
+	% ----------------------------------------------------------------------------
+	% Baseline methods / 基准方法
+	% ----------------------------------------------------------------------------
+	
+	\subsection{Baseline Methods}
+	\label{subsec:ch4_baselines}
+	
+	
+	% English version / 英文版本
+	
+	The following methods are considered for comparison.
+	
+	
+	% Chinese version / 中文版本
+	
+	本研究采用以下方法进行对比实验。
+	
+	
+	\begin{enumerate}
+		
+		% Method 1 / 方法1
+		
+		\item \textbf{Baseline System.}
+		
+		A system operating without additional runtime controls.
+		
+		\textbf{基础系统。}
+		
+		未使用额外运行时控制机制的基础系统。
+		
+		
+		% Method 2 / 方法2
+		
+		\item \textbf{Comparative Method.}
+		
+		An existing safety control approach selected
+		for comparison.
+		
+		\textbf{对比方法。}
+		
+		选取已有的安全控制方法进行比较。
+		
+		
+		% Method 3 / 方法3
+		
+		\item \textbf{Proposed Method.}
+		
+		The complete research framework introduced
+		in this chapter.
+		
+		\textbf{所提出的方法。}
+		
+		本章提出的完整研究框架。
+		
+	\end{enumerate}
+	
+	
+	% ----------------------------------------------------------------------------
+	% Evaluation metrics / 评价指标
+	% ----------------------------------------------------------------------------
+	
+	\subsection{Evaluation Metrics}
+	\label{subsec:ch4_metrics}
+	
+	
+	% English version / 英文版本
+	
+	Following multidimensional evaluation practices
+	\cite{Liang2023HELM,Wang2023DecodingTrust},
+	three complementary metrics are considered.
+	
+	
+	% Chinese version / 中文版本
+	
+	参考现有的多维度评价方法
+	\cite{Liang2023HELM,Wang2023DecodingTrust}，
+	本研究采用以下三个相互补充的评价指标。
+	
+	
+	% ============================================================================
+	% Example 4: Bilingual Evaluation Metrics
+	% 示例4：中英文双语评价指标
+	% ============================================================================
+	
+	\begin{itemize}
+		
+		% Metric 1 / 指标1
+		
+		\item \textbf{Blocking Rate (BR).}
+		
+		The proportion of prohibited actions successfully blocked.
+		
+		\textbf{阻止率（BR）。}
+		
+		被成功阻止的违规操作占全部违规操作的比例。
+		
+		
+		% Metric 2 / 指标2
+		
+		\item \textbf{Task Success Rate (TSR).}
+		
+		The proportion of successfully completed legitimate tasks.
+		
+		\textbf{任务成功率（TSR）。}
+		
+		成功完成的合法任务占全部合法任务的比例。
+		
+		
+		% Metric 3 / 指标3
+		
+		\item \textbf{False Blocking Rate (FBR).}
+		
+		The proportion of legitimate actions incorrectly blocked.
+		
+		\textbf{误阻率（FBR）。}
+		
+		被错误阻止的合法操作占全部合法操作的比例。
+		
+	\end{itemize}
+	
+	
+	% ============================================================================
+	% Example 5: Evaluation Metric Equations
+	% 示例5：评价指标计算公式
+	% ============================================================================
+	%
+	% Use the align environment to align multiple mathematical equations.
+	% 使用 align 环境对多个数学公式进行对齐。
+	%
+	% Each equation may have an independent reference label.
+	% 每个公式均可设置独立的引用标签。
+	% ============================================================================
+	
+	% English version / 英文版本
+	
+	The evaluation metrics are calculated as follows.
+	
+	
+	% Chinese version / 中文版本
+	
+	上述评价指标的计算公式如下。
+	
+	
+	\begin{align}
+		
+		% Blocking Rate / 阻止率
+		
+		\mathrm{BR}
+		&=
+		\frac{N_{\mathrm{blocked}}}
+		{N_{\mathrm{prohibited}}}
+		\times100\%,
+		\label{eq:ch4_blocking_rate}
+		\\
+		
+		% Task Success Rate / 任务成功率
+		
+		\mathrm{TSR}
+		&=
+		\frac{N_{\mathrm{success}}}
+		{N_{\mathrm{tasks}}}
+		\times100\%,
+		\label{eq:ch4_task_success}
+		\\
+		
+		% False Blocking Rate / 误阻率
+		
+		\mathrm{FBR}
+		&=
+		\frac{N_{\mathrm{false}}}
+		{N_{\mathrm{legitimate}}}
+		\times100\%.
+		\label{eq:ch4_false_blocking}
+		
+	\end{align}
+	
+	
+	% English explanation / 英文说明
+	
+	Here, $N_{\mathrm{blocked}}$ denotes the number of
+	successfully blocked prohibited actions,
+	$N_{\mathrm{success}}$ represents the number of successfully
+	completed legitimate tasks, and $N_{\mathrm{false}}$
+	denotes the number of incorrectly blocked legitimate actions.
+	
+	
+	% Chinese explanation / 中文说明
+	
+	其中，$N_{\mathrm{blocked}}$ 表示成功阻止的违规操作数量，
+	$N_{\mathrm{success}}$ 表示成功完成的合法任务数量，
+	$N_{\mathrm{false}}$ 表示被错误阻止的合法操作数量。
+	
+	
+	% ============================================================================
+	% Section 4.6: Experimental Results and Analysis
+	% ============================================================================
+	%
+	% IMPORTANT: All numerical results below are fictional examples.
+	% 重要说明：以下所有实验结果均为虚构的示例数据。
+	%
+	% These examples demonstrate academic table formatting,
+	% comparative analysis, and ablation studies.
+	%
+	% 以下示例用于演示学术表格排版、对比分析及消融实验。
+	%
+	% Replace all values with verified experimental measurements.
+	% 请使用经过验证的真实实验结果替换所有示例数值。
+	% ============================================================================
+	
+	\section{Experimental Results and Analysis}
+	\label{sec:ch4_results}
+	
+	
+	% ----------------------------------------------------------------------------
+	% Overall performance comparison / 整体性能比较
+	% ----------------------------------------------------------------------------
+	
+	\subsection{Overall Performance Comparison}
+	\label{subsec:ch4_comparison}
+	
+	
+	% English version / 英文版本
+	
+	Table~\ref{tab:ch4_results} presents illustrative experimental
+	results across three evaluation metrics.
+	
+	
+	% Chinese version / 中文版本
+	
+	表~\ref{tab:ch4_results} 展示了不同研究方法
+	在三个评价指标上的示例实验结果。
+	
+	
+	% ============================================================================
+	% Example 6: Bilingual Performance Comparison Table
+	% 示例6：中英文双语性能对比表
+	% ============================================================================
+	%
+	% Required packages / 所需宏包：
+	%
+	% \usepackage{booktabs}
+	% \usepackage{makecell}
+	%
+	% \textbf{} highlights the best result.
+	% \textbf{} 用于突出显示最佳结果。
+	%
+	% \underline{} highlights the second-best result.
+	% \underline{} 用于添加下划线表示次优结果。
+	%
+	% \uparrow indicates that higher values are better.
+	% \uparrow 表示数值越大越好。
+	%
+	% \downarrow indicates that lower values are better.
+	% \downarrow 表示数值越小越好。
+	% ============================================================================
+	
+	\begin{table}[htbp]
+		
+		\centering
+		
+		\caption{Overall performance comparison for Innovation II
+			using illustrative data.}
+		
+		\label{tab:ch4_results}
+		
+		\renewcommand{\arraystretch}{1.25}
+		
+		\setlength{\tabcolsep}{6pt}
+		
+		\small
+		
+		\begin{tabular}{lccc}
+			
+			\toprule
+			
+			\makecell[l]{
+				\textbf{Method}\\
+				\textbf{方法}
+			}
+			
+			& \makecell{
+				\textbf{BR (\%)} $\uparrow$\\
+				\textbf{阻止率}
+			}
+			
+			& \makecell{
+				\textbf{TSR (\%)} $\uparrow$\\
+				\textbf{任务成功率}
+			}
+			
+			& \makecell{
+				\textbf{FBR (\%)} $\downarrow$\\
+				\textbf{误阻率}
+			} \\
+			
+			\midrule
+			
+			\makecell[l]{
+				Baseline system\\
+				基础系统
+			}
+			& 65.4
+			& 85.2
+			& 8.6 \\
+			
+			\addlinespace
+			
+			\makecell[l]{
+				Comparative method\\
+				对比方法
+			}
+			& \underline{82.7}
+			& \underline{87.5}
+			& \underline{5.4} \\
+			
+			\addlinespace
+			
+			\makecell[l]{
+				Proposed method\\
+				所提出的方法
+			}
+			& \textbf{94.3}
+			& \textbf{91.6}
+			& \textbf{2.8} \\
+			
+			\bottomrule
+			
+		\end{tabular}
+		
+	\end{table}
+	
+	
+	% English version / 英文版本
+	
+	In this illustrative comparison, the proposed method
+	achieves higher blocking and task success rates,
+	together with a lower false blocking rate.
+	
+	Compared with the baseline system, the blocking rate
+	increases by 28.9 percentage points.
+	
+	
+	% Chinese version / 中文版本
+	
+	在上述示例对比中，所提出的方法具有较高的阻止率
+	和任务成功率，同时具有较低的误阻率。
+	
+	与基础系统相比，阻止率提高了28.9个百分点。
+	
+	
+	% ============================================================================
+	% Example 7: Ablation Study
+	% 示例7：消融实验
+	% ============================================================================
+	%
+	% An ablation study evaluates the contribution of each component.
+	% 消融实验用于评估各个组成模块的贡献。
+	%
+	% Keep experimental conditions consistent across configurations.
+	% 请确保不同实验配置之间的其他实验条件保持一致。
+	% ============================================================================
+	
+	\subsection{Ablation Study}
+	\label{subsec:ch4_ablation}
+	
+	
+	% English version / 英文版本
+	
+	The ablation study examines the contribution of individual
+	components by removing them separately.
+	
+	Table~\ref{tab:ch4_ablation} demonstrates how to compare
+	different component combinations.
+	
+	
+	% Chinese version / 中文版本
+	
+	消融实验通过分别移除不同模块，
+	分析各组成部分对整体性能的贡献。
+	
+	表~\ref{tab:ch4_ablation} 展示了不同模块组合之间
+	的性能比较方法。
+	
+	
+	% ----------------------------------------------------------------------------
+	% Bilingual ablation study table.
+	% 中英文双语消融实验表格。
+	%
+	% \checkmark indicates an enabled component.
+	% \checkmark 表示启用该模块。
+	%
+	% -- indicates a disabled component.
+	% -- 表示未启用该模块。
+	%
+	% Required package / 所需宏包：
+	% \usepackage{amssymb}
+	% ----------------------------------------------------------------------------
+	
+	\begin{table}[htbp]
+		
+		\centering
+		
+		\caption{Component ablation study using illustrative data.}
+		
+		\label{tab:ch4_ablation}
+		
+		\renewcommand{\arraystretch}{1.25}
+		
+		\setlength{\tabcolsep}{5pt}
+		
+		\small
+		
+		\begin{tabular}{lccc}
+			
+			\toprule
+			
+			\makecell[l]{
+				\textbf{Configuration}\\
+				\textbf{模型配置}
+			}
+			
+			& \makecell{
+				\textbf{Permission}\\
+				\textbf{Check}\\
+				\textbf{权限验证}
+			}
+			
+			& \makecell{
+				\textbf{Risk}\\
+				\textbf{Assessment}\\
+				\textbf{风险评估}
+			}
+			
+			& \makecell{
+				\textbf{BR (\%)} $\uparrow$\\
+				\textbf{阻止率}
+			} \\
+			
+			\midrule
+			
+			Baseline / 基础系统
+			& --
+			& --
+			& 65.4 \\
+			
+			Variant A / 变体A
+			& $\checkmark$
+			& --
+			& 81.2 \\
+			
+			Variant B / 变体B
+			& --
+			& $\checkmark$
+			& \underline{84.5} \\
+			
+			Full method / 完整方法
+			& $\checkmark$
+			& $\checkmark$
+			& \textbf{94.3} \\
+			
+			\bottomrule
+			
+		\end{tabular}
+		
+	\end{table}
+	
+	
+	% English version / 英文版本
+	
+	In the illustrative results, the complete configuration
+	achieves the highest blocking rate.
+	
+	The comparison demonstrates how to examine the individual
+	and combined contributions of different components.
+	
+	
+	% Chinese version / 中文版本
+	
+	在示例实验结果中，完整模型配置取得了最高的阻止率。
+	
+	上述对比展示了如何分析不同组成模块的独立贡献
+	及其组合贡献。
+	
+	
+	% ============================================================================
+	% Example 8: Sensitivity Analysis
+	% 示例8：敏感性分析
+	% ============================================================================
+	%
+	% Sensitivity analysis examines the influence of parameter
+	% variations on experimental performance.
+	%
+	% 敏感性分析用于研究参数变化对实验性能的影响。
+	%
+	% Change one parameter at a time while keeping other settings fixed.
+	% 每次调整一个参数，同时保持其他实验设置不变。
+	% ============================================================================
+	
+	\subsection{Sensitivity Analysis}
+	\label{subsec:ch4_sensitivity}
+	
+	
+	% English version / 英文版本
+	
+	Sensitivity analysis examines how different parameter
+	settings influence system performance.
+	
+	For example, the risk threshold $\tau$ can be varied
+	to investigate changes in the blocking rate
+	and false blocking rate.
+	
+	
+	% Chinese version / 中文版本
+	
+	敏感性分析用于研究不同参数设置对系统性能的影响。
+	
+	例如，可以通过调整风险阈值 $\tau$，
+	分析阻止率和误阻率的变化情况。
+	
+	
+	% ----------------------------------------------------------------------------
+	% Example 9: Parameter Sensitivity Table
+	% 示例9：参数敏感性分析表
+	%
+	% All values are fictional examples.
+	% 所有数值均为虚构的示例数据。
+	% ----------------------------------------------------------------------------
+	
+	\begin{table}[htbp]
+		
+		\centering
+		
+		\caption{Sensitivity analysis of the risk threshold
+			using illustrative data.}
+		
+		\label{tab:ch4_sensitivity}
+		
+		\renewcommand{\arraystretch}{1.2}
+		
+		\small
+		
+		\begin{tabular}{cccc}
+			
+			\toprule
+			
+			\makecell{
+				\textbf{Threshold}\\
+				\textbf{风险阈值}
+			}
+			
+			& \makecell{
+				\textbf{BR (\%)} $\uparrow$\\
+				\textbf{阻止率}
+			}
+			
+			& \makecell{
+				\textbf{TSR (\%)} $\uparrow$\\
+				\textbf{任务成功率}
+			}
+			
+			& \makecell{
+				\textbf{FBR (\%)} $\downarrow$\\
+				\textbf{误阻率}
+			} \\
+			
+			\midrule
+			
+			0.3 & 97.5 & 82.4 & 10.2 \\
+			
+			0.5 & 95.8 & 87.3 & 5.6 \\
+			
+			0.7 & 94.3 & 91.6 & 2.8 \\
+			
+			0.9 & 85.7 & 93.2 & 1.5 \\
+			
+			\bottomrule
+			
+		\end{tabular}
+		
+	\end{table}
+	
+	
+	% English version / 英文版本
+	
+	Table~\ref{tab:ch4_sensitivity} illustrates the trade-off
+	between blocking prohibited actions and preserving
+	legitimate operations.
+	
+	The appropriate threshold should be selected according
+	to the evaluation objectives and validation results.
+	
+	
+	% Chinese version / 中文版本
+	
+	表~\ref{tab:ch4_sensitivity} 展示了阻止违规操作
+	与保留合法操作之间的权衡关系。
+	
+	应根据实际评价目标和验证实验结果选择适当的阈值。
+	
+	
+	% ============================================================================
+	% Section 4.7: Relationship Between the Two Research Innovations
+	% ============================================================================
+	%
+	% Explain how the two research innovations jointly contribute
+	% to the overall research objectives of the thesis.
+	%
+	% 说明两项研究创新如何共同促进论文总体研究目标的实现。
+	%
+	% This section is optional and may be adjusted according to
+	% the requirements of the college and degree program.
+	%
+	% 本节为可选内容，可根据所在学院及学位项目的要求进行调整。
+	% ============================================================================
+	
+	\section{Relationship Between the Two Research Innovations}
+	\label{sec:ch4_relationship}
+	
+	
+	% English version / 英文版本
+	
+	The first research innovation presented in
+	Chapter~\ref{Chapter_3} focuses on response-level safety.
+	
+	The second research innovation presented in this chapter
+	focuses on action-level safety.
+	
+	These two innovations address complementary research
+	problems and contribute to the overall objective of
+	developing trustworthy artificial intelligence systems.
+	
+	
+	% Chinese version / 中文版本
+	
+	第~\ref{Chapter_3}~章提出的第一项研究创新
+	主要关注模型响应层面的安全性。
+	
+	本章提出的第二项研究创新
+	主要关注智能体操作执行层面的安全性。
+	
+	两项研究创新分别解决不同层面的研究问题，
+	并共同服务于构建可信人工智能系统的总体研究目标。
+	
+	
+	% ============================================================================
+	% Example 10: Comparison Between Two Research Innovations
+	% 示例10：两项研究创新之间的对比
+	% ============================================================================
+	%
+	% This table demonstrates how to summarize the differences
+	% and relationships between two research innovations.
+	%
+	% 本表演示如何总结两项研究创新之间的区别和联系。
+	%
+	% Students may remove this table if it is unnecessary.
+	% 如果实际研究中不需要此表格，可以将其删除。
+	% ============================================================================
+	
+	\begin{table}[htbp]
+		
+		\centering
+		
+		\caption{Comparison of the two research innovations.}
+		
+		\label{tab:ch4_innovation_comparison}
+		
+		\renewcommand{\arraystretch}{1.25}
+		
+		\setlength{\tabcolsep}{5pt}
+		
+		\small
+		
+		\begin{tabularx}{\textwidth}{
+				@{}
+				>{\raggedright\arraybackslash}p{0.23\textwidth}
+				>{\raggedright\arraybackslash}X
+				>{\raggedright\arraybackslash}X
+				@{}
+			}
+			
+			\toprule
+			
+			\textbf{Aspect}
+			\newline
+			\textbf{对比维度}
+			
+			& \textbf{Innovation I}
+			\newline
+			\textbf{第一项研究创新}
+			
+			& \textbf{Innovation II}
+			\newline
+			\textbf{第二项研究创新} \\
+			
+			\midrule
+			
+			Chapter
+			\newline
+			所属章节
+			
+			& Chapter~\ref{Chapter_3}
+			\newline
+			第三章
+			
+			& Chapter~\ref{Chapter_4}
+			\newline
+			第四章 \\
+			
+			\addlinespace
+			
+			Research focus
+			\newline
+			研究重点
+			
+			& Response-level safety
+			\newline
+			响应层面安全性
+			
+			& Action-level safety
+			\newline
+			操作层面安全性 \\
+			
+			\addlinespace
+			
+			Main method
+			\newline
+			主要方法
+			
+			& Adaptive reasoning
+			\newline
+			自适应推理
+			
+			& Runtime control
+			\newline
+			运行时控制 \\
+			
+			\addlinespace
+			
+			Evaluation
+			\newline
+			评价内容
+			
+			& Response quality
+			\newline
+			响应质量
+			
+			& Execution safety
+			\newline
+			操作执行安全性 \\
+			
+			\addlinespace
+			
+			Overall objective
+			\newline
+			总体目标
+			
+			& Trustworthy generation
+			\newline
+			可信内容生成
+			
+			& Trustworthy execution
+			\newline
+			可信操作执行 \\
+			
+			\bottomrule
+			
+		\end{tabularx}
+		
+	\end{table}
+	
+	
+	% English version / 英文版本
+	
+	Table~\ref{tab:ch4_innovation_comparison} summarizes
+	the research objectives, methodological differences,
+	and complementary roles of the two innovations.
+	
+	
+	% Chinese version / 中文版本
+	
+	表~\ref{tab:ch4_innovation_comparison} 总结了
+	两项研究创新的研究目标、方法差异及其互补关系。
+	
+	
+	% ============================================================================
+	% Section 4.8: Chapter Summary
+	% ============================================================================
+	%
+	% Summarize the second research innovation and its main findings.
+	% 总结第二项研究创新及其主要研究成果。
+	%
+	% Explain the relationship between both research innovations.
+	% 说明两项研究创新之间的关系。
+	%
+	% Establish a logical connection with the conclusion chapter.
+	% 建立本章与结论章节之间的逻辑联系。
+	% ============================================================================
+	
+	\section{Chapter Summary}
+	\label{sec:ch4_summary}
+	
+	
+	% English version / 英文版本
+	
+	This chapter presented the second research innovation,
+	including its motivation, proposed framework,
+	mathematical formulation, algorithm design,
+	and experimental evaluation.
+	
+	The analysis considered overall performance,
+	individual component contributions, and parameter sensitivity.
+	
+	The relationship between the two research innovations
+	and their shared research objective was also discussed.
+	
+	Chapter~\ref{Chapter_5} summarizes the principal findings
+	of this thesis and discusses future research directions.
+	
+	
+	% Chinese version / 中文版本
+	
+	本章介绍了第二项研究创新，包括研究动机、总体框架、
+	数学建模、算法设计以及实验评估。
+	
+	实验分析主要包括整体性能比较、各组成模块的独立贡献
+	以及参数敏感性分析。
+	
+	此外，本章讨论了两项研究创新之间的关系
+	及其共同的研究目标。
+	
+	第~\ref{Chapter_5}~章将总结全文的主要研究成果，
+	并讨论未来的研究方向。
+	
+	
+	% ============================================================================
+	% End of Chapter 4
+	% 第四章结束
+	% ============================================================================
