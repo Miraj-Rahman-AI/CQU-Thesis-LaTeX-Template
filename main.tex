@@ -1,0 +1,542 @@
+% ============================================================================
+% Chongqing University Thesis LaTeX Template
+% 重庆大学学位论文 LaTeX 模板
+%
+% File / 文件名称: main.tex
+% Compiler / 编译器: XeLaTeX
+% Bibliography / 参考文献: BibTeX
+% Editors / 编辑器: TeXstudio, Overleaf
+%
+% Replace the examples with your own research content.
+% 请将示例内容替换为自己的研究内容。
+%
+% Follow the requirements of your college and degree program.
+% 请遵循所在学院及学位项目的相关要求。
+% ============================================================================
+
+
+% ============================================================================
+% 1. Document Class / 文档类
+% ============================================================================
+
+% Degree types / 学位类型: bachelor, master, doctor
+% academic=true: Academic degree / 学术学位
+% academic=false: Professional degree / 专业学位
+
+\documentclass[
+type=master,
+academic=false,
+printmode=auto,
+bilinguallist=apart
+]{cquthesis}
+
+\usepackage{cquthesis}
+
+
+% ============================================================================
+% 2. Optional Lists / 可选目录
+% ============================================================================
+
+% Replace true with false to disable a list.
+% 将 true 替换为 false 即可关闭相应目录。
+
+% List of Figures / 插图目录
+\newif\ifshowfigurelist
+\showfigurelisttrue
+
+% List of Tables / 表格目录
+\newif\ifshowtablelist
+\showtablelisttrue
+
+% List of Abbreviations / 缩略语表
+\newif\ifshowacronyms
+\showacronymstrue
+
+
+% ============================================================================
+% 3. Required Packages / 必要宏包
+% ============================================================================
+
+% Mathematics / 数学公式
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+% Algorithms and pseudocode / 算法及伪代码
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Academic tables / 学术表格
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{threeparttable}
+\usepackage{makecell}
+
+% Figures and illustrations / 图片及插图
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{rotating}
+\usepackage{adjustbox}
+
+% Additional utilities / 辅助工具
+\usepackage{comment}
+\usepackage{pifont}
+\usepackage{ragged2e}
+
+% Font configuration / 字体配置
+\usepackage{fontspec}
+
+% Headers and footers / 页眉及页脚
+\usepackage{fancyhdr}
+
+% External PDF documents / 外部 PDF 文档
+\usepackage{pdfpages}
+
+
+% ============================================================================
+% 4. Figure Directory and Font / 图片目录及字体
+% ============================================================================
+
+% Store thesis figures in the figures folder.
+% 请将论文图片保存在 figures 文件夹中。
+
+\graphicspath{{figures/}}
+
+% Main English font / 英文正文字体
+
+\setmainfont{Times New Roman}
+
+
+% ============================================================================
+% 5. Page Layout / 页面布局
+% ============================================================================
+
+% Disable automatically inserted blank pages.
+% 取消自动插入的空白页。
+
+\makeatletter
+\let\cleardoublepage\clearpage
+\makeatother
+
+% Header height and spacing / 页眉高度及间距
+
+\setlength{\headheight}{50pt}
+\setlength{\headsep}{18pt}
+
+
+% ============================================================================
+% 6. Chapter Numbering Switch / 章节编号开关
+% ============================================================================
+
+% true: Numbered chapters / 显示章节编号
+% false: Unnumbered pages / 隐藏章节编号
+
+\newif\ifCQUmainchapter
+\CQUmainchapterfalse
+
+
+% ============================================================================
+% 7. Begin Document / 文档开始
+% ============================================================================
+
+\begin{document}
+	
+	
+	% ============================================================================
+	% 8. Cover and Authorization Pages / 封面及授权声明页
+	% ============================================================================
+	
+	% Edit the DOCX files in frontmatter and export them as PDF.
+	% 编辑 frontmatter 中的 Word 文件并导出为 PDF。
+	%
+	% Replace the existing PDFs while retaining their filenames.
+	% 替换原有 PDF 文件并保持文件名不变。
+	
+	% Chinese and English covers / 中英文封面
+	
+	\includepdf[
+	pages=-,
+	fitpaper=true
+	]{frontmatter/cover.pdf}
+	
+	% Originality declaration and authorization / 独创性声明及授权书
+	
+	\includepdf[
+	pages=-,
+	pagecommand={\thispagestyle{empty}}
+	]{frontmatter/Authorization_Page.pdf}
+	
+	\frontmatter
+	
+	
+	% ============================================================================
+	% 9. Header and Footer Configuration / 页眉及页脚设置
+	% ============================================================================
+	
+	% Define page styles after the document begins.
+	% 在文档开始后定义页面样式。
+	
+	\makeatletter
+	
+	
+	% ----------------------------------------------------------------------------
+	% 9.1 Chapter Marks / 章节页眉标记
+	% ----------------------------------------------------------------------------
+	
+	% Display chapter numbers only in the main text.
+	% 仅在论文正文中显示章节编号。
+	
+	\renewcommand{\chaptermark}[1]{%
+		\ifCQUmainchapter
+		\markboth{\thechapter\quad #1}{}%
+		\else
+		\markboth{#1}{}%
+		\fi
+	}
+	
+	% Exclude section titles from headers.
+	% 页眉不显示节标题。
+	
+	\renewcommand{\sectionmark}[1]{}
+	
+	
+	% ----------------------------------------------------------------------------
+	% 9.2 Normal Page Style / 标准页面样式
+	% ----------------------------------------------------------------------------
+	
+	\fancypagestyle{style@normal}{%
+		
+		\fancyhf{}
+		
+		% Left header / 左侧页眉
+		\fancyhead[L]{%
+			\normalfont\footnotesize
+			Master's thesis of Chongqing University%
+		}
+		
+		% Right header / 右侧页眉
+		\fancyhead[R]{%
+			\normalfont\footnotesize
+			\nouppercase{\leftmark}%
+		}
+		
+		% Centered page number / 居中页码
+		\fancyfoot[C]{%
+			\normalfont\footnotesize
+			\thepage
+		}
+		
+		% Header and footer rules / 页眉及页脚横线
+		\renewcommand{\headrulewidth}{0.4pt}
+		
+		\renewcommand{\footrulewidth}{0pt}
+	}
+	
+	
+	% ----------------------------------------------------------------------------
+	% 9.3 Fixed Header Style / 固定页眉样式
+	% ----------------------------------------------------------------------------
+	
+	% Maintain consistent formatting on abstract pages.
+	% 保持摘要页面的页眉格式一致。
+	
+	\fancypagestyle{style@fixhead}{%
+		
+		\fancyhf{}
+		
+		\fancyhead[L]{%
+			\normalfont\footnotesize
+			Master's thesis of Chongqing University%
+		}
+		
+		\fancyhead[R]{%
+			\normalfont\footnotesize
+			\nouppercase{\leftmark}%
+		}
+		
+		\fancyfoot[C]{%
+			\normalfont\footnotesize
+			\thepage
+		}
+		
+		\renewcommand{\headrulewidth}{0.4pt}
+		\renewcommand{\footrulewidth}{0pt}
+	}
+	
+	
+	% ----------------------------------------------------------------------------
+	% 9.4 Plain Page Style / 章节首页样式
+	% ----------------------------------------------------------------------------
+	
+	% Maintain consistent formatting on chapter opening pages.
+	% 保持各章节首页的排版格式一致。
+	
+	\fancypagestyle{plain}{%
+		
+		\fancyhf{}
+		
+		\fancyhead[L]{%
+			\normalfont\footnotesize
+			Master's thesis of Chongqing University%
+		}
+		
+		\fancyhead[R]{%
+			\normalfont\footnotesize
+			\nouppercase{\leftmark}%
+		}
+		
+		\fancyfoot[C]{%
+			\normalfont\footnotesize
+			\thepage
+		}
+		
+		\renewcommand{\headrulewidth}{0.4pt}
+		\renewcommand{\footrulewidth}{0pt}
+	}
+	
+	\makeatother
+	
+	
+	% ============================================================================
+	% 10. Abstract Content / 摘要内容
+	% ============================================================================
+	
+	% Edit Chinese and English abstracts in abstract.tex.
+	% 请在 abstract.tex 中编辑中英文摘要。
+	
+	\input{contents/abstract}
+	
+	
+	% ============================================================================
+	% 11. Front Matter / 前置部分
+	% ============================================================================
+	
+	% Preliminary pages use Roman numerals.
+	% 前置部分使用罗马数字页码。
+	
+	\frontmatter
+	
+	\CQUmainchapterfalse
+	
+	\pagestyle{style@normal}
+	
+	
+	% ============================================================================
+	% 12. Chinese and English Abstracts / 中英文摘要
+	% ============================================================================
+	
+	% Generate both abstract pages / 生成中英文摘要页
+	
+	\makeabstract
+	
+	
+	% ============================================================================
+	% 13. Table of Contents / 论文目录
+	% ============================================================================
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{Contents}{}
+	
+	\pagestyle{style@normal}
+	
+	% Directory depth / 目录显示层级
+	% 0 = Chapter / 章
+	% 1 = Section / 节
+	% 2 = Subsection / 小节
+	
+	\setcounter{tocdepth}{1}
+	
+	\tableofcontents
+	
+	
+	% ============================================================================
+	% 14. List of Figures / 插图目录
+	% ============================================================================
+	
+	% Automatically generated from figure captions.
+	% 根据插图标题自动生成目录。
+	
+	\ifshowfigurelist
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{List of Figures}{}
+	
+	\pagestyle{style@normal}
+	
+	\listoffigures
+	
+	\fi
+	
+	
+	% ============================================================================
+	% 15. List of Tables / 表格目录
+	% ============================================================================
+	
+	% Automatically generated from table captions.
+	% 根据表格标题自动生成目录。
+	
+	\ifshowtablelist
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{List of Tables}{}
+	
+	\pagestyle{style@normal}
+	
+	\listoftables
+	
+	\fi
+	
+	
+	% ============================================================================
+	% 16. List of Abbreviations / 缩略语表
+	% ============================================================================
+	
+	% Optional according to college and degree requirements.
+	% 根据学院及学位项目要求选择是否使用。
+	
+	\ifshowacronyms
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{List of Abbreviations}{}
+	
+	\pagestyle{style@normal}
+	
+	\input{contents/denotation}
+	
+	\fi
+	
+	
+	% ============================================================================
+	% 17. Main Matter / 论文正文
+	% ============================================================================
+	
+	% Enable chapter numbering and Arabic page numbers.
+	% 启用章节编号及阿拉伯数字页码。
+	
+	\mainmatter
+	
+	\CQUmainchaptertrue
+	
+	\pagestyle{style@normal}
+	
+	
+	% ============================================================================
+	% 18. Thesis Chapters / 论文章节
+	% ============================================================================
+	
+	% This Computer Science master's thesis example presents two innovations.
+	% 本计算机学院硕士学位论文示例包含两项研究创新。
+	%
+	% Chapters 3 and 4 each present a framework, experiments, and results.
+	% 第三章和第四章分别介绍各自的研究框架、实验及结果。
+	%
+	% Other colleges and degree programs may adjust this structure.
+	% 其他学院及学位项目可根据实际要求调整章节结构。
+	
+	% Chapter 1: Introduction / 第一章：绪论
+	\include{contents/Chapter_1}
+	
+	% Chapter 2: Related Work / 第二章：相关工作与技术基础
+	\include{contents/Chapter_2}
+	
+	% Chapter 3: First Research Innovation / 第三章：第一项研究创新
+	\include{contents/Chapter_3}
+	
+	% Chapter 4: Second Research Innovation / 第四章：第二项研究创新
+	\include{contents/Chapter_4}
+	
+	% Chapter 5: Conclusions and Future Work / 第五章：结论与未来工作
+	\include{contents/Chapter_5}
+	
+	
+	% ============================================================================
+	% 19. Back Matter / 后置部分
+	% ============================================================================
+	
+	% Disable chapter numbering in running headers.
+	% 关闭后置部分页眉中的章节编号。
+	
+	\backmatter
+	
+	\CQUmainchapterfalse
+	
+	\pagestyle{style@normal}
+	
+	
+	% ============================================================================
+	% 20. Acknowledgments / 致谢
+	% ============================================================================
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{Acknowledgments}{}
+	
+	\pagestyle{style@normal}
+	
+	\include{contents/Acknowledgments}
+	
+	
+	% ============================================================================
+	% 21. References / 参考文献
+	% ============================================================================
+	
+	% Manage bibliography entries in ref/refs.bib.
+	% 请在 ref/refs.bib 中管理参考文献。
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{References}{}
+	
+	\pagestyle{style@normal}
+	
+	\thispagestyle{style@normal}
+	
+	% Numerical bibliography style / 数字编号参考文献格式
+	
+	\bibliographystyle{cqunumerical}
+	
+	\bibliography{ref/refs}
+	
+	
+	% ============================================================================
+	% 22. Appendix / 附录
+	% ============================================================================
+	
+	% Publications, research projects, and supplementary materials.
+	% 包括发表论文、科研项目及其他补充材料。
+	
+	\appendix
+	
+	\clearpage
+	
+	\CQUmainchapterfalse
+	
+	\markboth{Appendix}{}
+	
+	\pagestyle{style@normal}
+	
+	\include{contents/appendix}
+	
+	
+	% ============================================================================
+	% End of Document / 文档结束
+	% ============================================================================
+	
+\end{document}

@@ -1,0 +1,117 @@
+% ============================================================================
+% Chongqing University Thesis LaTeX Template
+% 重庆大学学位论文 LaTeX 模板
+%
+% File / 文件名称: cquthesis.sty
+% Maintainer / 维护者: Mirage Rahman (何善)
+% Email / 电子邮箱: miraj.ai.edu.uk@outlook.com
+% WeChat / 微信号: MirageRahman-AI
+% GitHub: https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template
+%
+% Copyright (c) 2026 Mirage Rahman (何善) — Customizations and documentation.
+% 版权所有 (c) 2026 Mirage Rahman（何善）— 模板定制及文档。
+% ============================================================================
+
+\ProvidesPackage{cquthesis}[2016/06/09 The place for your beloved packages and customization.]
+
+
+% ============================================================================
+% 1. Custom Commands / 自定义命令
+% ============================================================================
+
+% Define additional commands and packages here.
+% 在此处定义其他命令及加载宏包。
+
+\newcommand{\speakyourlove}[1][Mom]{\emph{#1, I Love You!}}
+
+
+% ============================================================================
+% 2. Optional Packages / 可选宏包
+% ============================================================================
+
+% Miller indices / 晶面及晶向指数
+% \RequirePackage{miller}
+% \pretocmd{\hkl}{{ }}{}{}
+
+% Text wrapping around figures / 图文混排
+% \RequirePackage{floatflt}
+
+% Rotating figures and tables / 图片及表格旋转
+% \RequirePackage{rotating}
+
+
+% ============================================================================
+% 3. Quotations and Cross-References / 引号及交叉引用
+% ============================================================================
+
+% Chinese quotation marks / 中文双引号
+\newcommand{\qthis}[1]{{“}#1{”}}
+
+% Figure and table references / 插图及表格引用
+\newcommand{\figref}[1]{图\ref{#1}}
+\newcommand{\tabref}[1]{表\ref{#1}}
+
+% Use \autoref{label} for automatic references.
+% 使用 \autoref{label} 进行自动交叉引用。
+
+% Equation references are defined in cquthesis.cls.
+% 公式引用已在 cquthesis.cls 中定义。
+
+
+% ============================================================================
+% 4. LaTeX Command Formatting / LaTeX 命令排版
+% ============================================================================
+
+% Display LaTeX commands without executing them.
+% 显示 LaTeX 命令而不执行。
+
+\def\cmd#1{\cs{\expandafter\cmd@to@cs\string#1}}
+\def\cmd@to@cs#1#2{\char\number`#2\relax}
+
+\DeclareRobustCommand\cs[1]{\texttt{\char`\\#1}}
+\DeclareRobustCommand\csgo[2]{\cs{#1\{#2\}}}
+
+
+% ============================================================================
+% 5. Argument Formatting / 参数格式
+% ============================================================================
+
+% Placeholder arguments / 占位参数
+\newcommand*{\meta}[1]{{%
+		\ensuremath{\langle}\rmfamily\itshape#1\/\ensuremath{\rangle}}}
+
+% Mandatory arguments / 必选参数
+\providecommand\marg[1]{%
+	{\ttfamily\char`\{}\meta{#1}{\ttfamily\char`\}}}
+
+% Optional arguments / 可选参数
+\providecommand\oarg[1]{%
+	{\ttfamily[}\meta{#1}{\ttfamily]}}
+
+% Parenthesized arguments / 圆括号参数
+\providecommand\parg[1]{%
+	{\ttfamily(}\meta{#1}{\ttfamily)}}
+
+% Package names / 宏包名称
+\providecommand\pkg[1]{{\sffamily#1}}
+
+
+% ============================================================================
+% 6. Directory Structure / 文件目录结构
+% ============================================================================
+
+% Display hierarchical directory structures.
+% 展示文件及文件夹的层级结构。
+
+\usepackage{dirtree}
+
+% Colored icon / 彩色图标
+\newcommand\myicon[1]{{\color{#1}\rule{2ex}{2ex}}}
+
+% Folder icon and name / 文件夹图标及名称
+\newcommand{\myfolder}[2]{\myicon{#1}\ {#2}}
+
+
+% ============================================================================
+% End of File / 文件结束
+% ============================================================================
