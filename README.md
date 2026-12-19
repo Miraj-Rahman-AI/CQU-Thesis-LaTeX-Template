@@ -8,15 +8,19 @@
 [![Overleaf](https://img.shields.io/badge/Overleaf-47A141?style=flat-square&logo=overleaf&logoColor=white)](https://www.overleaf.com/)
 [![TeXstudio](https://img.shields.io/badge/TeXstudio-2E6DB4?style=flat-square)](https://www.texstudio.org/)
 [![XeLaTeX](https://img.shields.io/badge/Compiler-XeLaTeX-blue?style=flat-square)](https://www.latex-project.org/)
+[![BibTeX](https://img.shields.io/badge/Bibliography-BibTeX-orange?style=flat-square)](https://www.bibtex.org/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green?style=flat-square)](./LICENSE)
-[![University](https://img.shields.io/badge/University-CQU-9B2226?style=flat-square)](https://www.cqu.edu.cn/)
 
-**A LaTeX thesis template for Chongqing University (CQU)**
+**English** | [简体中文](./README_CN.md)
+
+A customizable LaTeX thesis template for Chongqing University (CQU),
+supporting English and Chinese academic writing.
 
 [📥 Download Template](https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template/archive/refs/heads/main.zip) |
-[🌿 Overleaf](#online-compilation--overleaf) |
-[💻 TeXstudio](#local-compilation--texstudio) |
-[📖 License](#license-and-attribution)
+[📄 PDF Preview](./main.pdf) |
+[🌿 Overleaf](#overleaf) |
+[💻 TeXstudio](#texstudio) |
+[📚 Guidelines](./guidelines)
 
 </div>
 
@@ -25,32 +29,89 @@
 ## Overview
 
 This repository provides a LaTeX thesis template for students at
-Chongqing University (CQU), designed to simplify academic writing,
-document formatting, and bibliography management.
+Chongqing University, with bilingual source code comments, practical
+academic examples, and editable Microsoft Word cover documents.
 
-The template can be customized for individual research and thesis
-preparation using online or local LaTeX environments.
+The template is particularly designed to help international students
+prepare English-language theses while supporting Chinese academic content.
 
-> [!NOTE]
-> This is an independently maintained template. Please verify the
-> latest formatting requirements provided by Chongqing University
-> and your respective college before final submission.
+> [!IMPORTANT]
+> This is an independently maintained template. Please verify the latest
+> formatting requirements of Chongqing University, your college, and your
+> degree program before submitting your thesis.
+
+## Features
+
+- English and Chinese academic writing support.
+- Bilingual source code comments and practical examples.
+- Editable Microsoft Word cover and authorization documents.
+- Automatic table of contents, list of figures, and list of tables.
+- Optional list of abbreviations.
+- Mathematical equations, algorithms, and pseudocode.
+- Academic tables, figures, and cross-references.
+- Numerical bibliography management using BibTeX.
+- Custom headers, footers, and page numbering.
+- XeLaTeX compilation with Overleaf and TeXstudio.
+- Automatic compilation configuration using `latexmk`.
+
+## PDF Preview
+
+Click below to preview the complete example thesis.
+
+[![View PDF](https://img.shields.io/badge/View-Example%20Thesis%20PDF-red?style=for-the-badge&logo=adobeacrobatreader)](./main.pdf)
+
+## Project Structure
+
+```text
+CQU-Thesis-LaTeX-Template/
+├── contents/
+│   ├── abstract.tex
+│   ├── denotation.tex
+│   ├── Chapter_1.tex
+│   ├── Chapter_2.tex
+│   ├── Chapter_3.tex
+│   ├── Chapter_4.tex
+│   ├── Chapter_5.tex
+│   ├── Acknowledgments.tex
+│   └── appendix.tex
+├── figures/
+├── frontmatter/
+│   ├── cover.docx
+│   ├── cover.pdf
+│   ├── Authorization_Page.doc
+│   ├── Authorization_Page.pdf
+│   ├── README.md
+│   └── README_CN.md
+├── guidelines/
+├── ref/
+│   └── refs.bib
+├── main.tex
+├── main.pdf
+├── cquthesis.cls
+├── cquthesis.cfg
+├── cquthesis.sty
+├── cqunumerical.bst
+├── latexmkrc
+├── README.md
+├── README_CN.md
+└── LICENSE
+```
 
 ## Getting Started
 
-Download the template as a [ZIP archive](https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template/archive/refs/heads/main.zip)
-or clone the repository using Git.
+Download the [ZIP archive](https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template/archive/refs/heads/main.zip)
+or clone the repository.
 
 ```bash
 git clone https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template.git
 cd CQU-Thesis-LaTeX-Template
 ```
 
-## Online Compilation — Overleaf
+## Overleaf
 
 [![Open Overleaf](https://img.shields.io/badge/Open-Overleaf-47A141?style=for-the-badge&logo=overleaf&logoColor=white)](https://www.overleaf.com/)
 
-1. Download the template as a ZIP archive.
+1. Download the repository as a ZIP archive.
 2. Visit [Overleaf](https://www.overleaf.com/).
 3. Select **New Project → Upload Project**.
 4. Upload the ZIP archive.
@@ -58,12 +119,16 @@ cd CQU-Thesis-LaTeX-Template
 6. Select **XeLaTeX** as the compiler.
 7. Click **Recompile**.
 
-Ensure that the main document is located at the project root
-and all required fonts and supporting files are available.
+> [!TIP]
+> The template uses Times New Roman by default. If the font is unavailable,
+> provide an appropriately licensed font or configure a suitable alternative
+> permitted by your university.
 
-## Local Compilation — TeXstudio
+## TeXstudio
 
 ### Requirements
+
+Install TeXstudio and one compatible LaTeX distribution.
 
 | Software | Platform | Download |
 |---|---|---|
@@ -72,26 +137,27 @@ and all required fonts and supporting files are available.
 | MacTeX | macOS | [Download](https://www.tug.org/mactex/) |
 | MiKTeX | Windows, macOS, Linux | [Download](https://miktex.org/) |
 
-Install TeXstudio and one compatible LaTeX distribution.
+### Compilation
 
-### Compilation Instructions
-
-1. Extract the downloaded template.
+1. Extract the downloaded project.
 2. Open `main.tex` in TeXstudio.
 3. Set **XeLaTeX** as the default compiler.
-4. Configure BibTeX or Biber according to the bibliography settings.
-5. Run **Build & View**.
+4. Set **BibTeX** as the bibliography processor.
+5. Compile using the following sequence.
 
-## Command-Line Compilation
-
-For automatic compilation, run the following command from the
-project root.
-
-```bash
-latexmk -xelatex main.tex
+```text
+XeLaTeX → BibTeX → XeLaTeX → XeLaTeX
 ```
 
-To remove temporary compilation files while retaining the PDF:
+### Command-Line Compilation
+
+The repository includes a `latexmkrc` configuration file.
+
+```bash
+latexmk main.tex
+```
+
+To clean temporary compilation files while retaining the PDF:
 
 ```bash
 latexmk -c main.tex
@@ -99,69 +165,204 @@ latexmk -c main.tex
 
 ## Customization
 
-Update the relevant source files with your own thesis information.
+### Main Files
 
-- Thesis title in Chinese and English
-- Student name and student ID
-- Supervisor information
-- College, major, and degree information
-- Abstract and keywords
-- Chapters and research content
-- Figures, tables, and equations
-- Bibliographic references
-- Acknowledgments and appendices
+| File or Folder | Purpose |
+|---|---|
+| [main.tex](./main.tex) | Main document and compilation settings |
+| [contents/](./contents) | Thesis chapters and academic content |
+| [frontmatter/](./frontmatter) | Editable cover and authorization documents |
+| [figures/](./figures) | Figures and illustrations |
+| [ref/refs.bib](./ref/refs.bib) | Bibliography database |
+| [guidelines/](./guidelines) | University formatting reference documents |
+| [cquthesis.cls](./cquthesis.cls) | Document class and page layout |
+| [cquthesis.cfg](./cquthesis.cfg) | Formatting and heading configurations |
+| [cquthesis.sty](./cquthesis.sty) | Additional commands and utilities |
+| [cqunumerical.bst](./cqunumerical.bst) | Numerical bibliography style |
+| [latexmkrc](./latexmkrc) | Automatic compilation configuration |
 
-Preserve the template's formatting settings unless changes are
-required by your university or college.
+### Degree Configuration
+
+The default configuration in `main.tex` is designed for a
+professional master's thesis.
+
+```latex
+\documentclass[
+    type=master,
+    academic=false,
+    printmode=auto,
+    bilinguallist=apart
+]{cquthesis}
+```
+
+| Option | Description |
+|---|---|
+| `type=bachelor` | Bachelor's thesis |
+| `type=master` | Master's thesis |
+| `type=doctor` | Doctoral dissertation |
+| `academic=true` | Academic degree |
+| `academic=false` | Professional degree |
+
+> [!NOTE]
+> When changing the degree type, also update the cover documents
+> and running headers in `main.tex` accordingly. The included
+> university guidelines are labeled for academic degrees.
+
+### Cover and Authorization Pages
+
+The first three pages are prepared using Microsoft Word and imported
+into LaTeX as PDF documents.
+
+| Page | Description | Editable File |
+|---|---|---|
+| 1 | Chinese cover | [cover.docx](./frontmatter/cover.docx) |
+| 2 | English cover | [cover.docx](./frontmatter/cover.docx) |
+| 3 | Originality declaration and authorization | [Authorization_Page.doc](./frontmatter/Authorization_Page.doc) |
+
+1. Open the [frontmatter](./frontmatter) folder.
+2. Edit the corresponding Word documents.
+3. Replace the example information with your own details.
+4. Export the documents as A4-size PDF files.
+5. Replace the following files without changing their names.
+
+```text
+frontmatter/cover.pdf
+frontmatter/Authorization_Page.pdf
+```
+
+6. Recompile `main.tex`.
+
+The updated PDF pages will be included automatically.
+
+### Optional Lists
+
+The following switches are available in `main.tex`.
+
+```latex
+% List of Figures
+\showfigurelisttrue
+
+% List of Tables
+\showtablelisttrue
+
+% List of Abbreviations
+\showacronymstrue
+```
+
+Replace `true` with `false` to disable the corresponding list.
+
+```latex
+\showfigurelistfalse
+\showtablelistfalse
+\showacronymsfalse
+```
+
+## Thesis Chapter Structure
+
+The included example follows a five-chapter master's thesis structure
+with two separate research innovations.
+
+| Chapter | Content |
+|---|---|
+| [Chapter 1](./contents/Chapter_1.tex) | Introduction |
+| [Chapter 2](./contents/Chapter_2.tex) | Related Work and Technical Foundations |
+| [Chapter 3](./contents/Chapter_3.tex) | First Research Innovation |
+| [Chapter 4](./contents/Chapter_4.tex) | Second Research Innovation |
+| [Chapter 5](./contents/Chapter_5.tex) | Conclusions and Future Work |
+
+Chapters 3 and 4 demonstrate how to present two independent research
+contributions, each with its own methodology, framework, mathematical
+formulation, algorithms, experiments, and results.
+
+> [!NOTE]
+> This structure is based on a master's thesis example from the
+> College of Computer Science. Students from other colleges and
+> degree programs may modify the chapter structure according to
+> their respective requirements.
+
+All research examples are provided for formatting demonstrations.
+Replace them with your own research content and verified results.
+
+## Bibliography Management
+
+Add your BibTeX references to [`ref/refs.bib`](./ref/refs.bib).
+
+### Single Citation
+
+```latex
+\cite{Ouyang2022InstructGPT}
+```
+
+### Multiple Citations
+
+```latex
+\cite{reference1,reference2,reference3}
+```
+
+Replace the example citation keys with existing entries from your
+BibTeX database.
+
+The bibliography is generated using:
+
+```latex
+\bibliographystyle{cqunumerical}
+\bibliography{ref/refs}
+```
 
 ## Troubleshooting
 
-| Issue | Recommended Solution |
+| Problem | Solution |
 |---|---|
-| Chinese characters are missing | Check the compiler and required Chinese fonts. |
-| Font not found | Install the required fonts or configure available alternatives. |
-| Undefined citations | Run the appropriate bibliography tool and recompile. |
-| Missing figures | Verify file paths and filename capitalization. |
-| Incorrect cross-references | Compile the document again. |
-| Missing LaTeX packages | Update your LaTeX distribution. |
-| Overleaf compilation errors | Verify the main document and compiler settings. |
+| Chinese characters are missing | Use XeLaTeX and check Chinese font availability. |
+| Times New Roman is unavailable | Install the font or configure an appropriate alternative. |
+| Undefined citations | Run BibTeX and recompile twice with XeLaTeX. |
+| References display `??` | Recompile the document and check label names. |
+| Figures are missing | Check file paths, extensions, and capitalization. |
+| Cover pages are missing | Verify the PDF filenames inside `frontmatter/`. |
+| Figure or table lists are empty | Check captions, enable the corresponding switches, and recompile. |
+| Missing LaTeX packages | Install the required packages through your LaTeX distribution. |
 
 ## Useful Resources
 
 - [Chongqing University](https://www.cqu.edu.cn/)
 - [Chongqing University Graduate School](https://graduate.cqu.edu.cn/)
+- [University Formatting Guidelines](./guidelines)
 - [LaTeX Documentation](https://www.latex-project.org/help/documentation/)
 - [Overleaf Documentation](https://docs.overleaf.com/)
 - [TeXstudio](https://www.texstudio.org/)
 
-## License and Attribution
+## Contributions
 
-Copyright © 2026 Mahabubur Rahman Miraj.
+Bug reports, formatting improvements, documentation updates,
+and suggestions are welcome.
 
-This project is licensed under the [Apache License 2.0](./LICENSE).
+- [Report an Issue](https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template/issues)
+- [Submit a Pull Request](https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template/pulls)
 
-You are free to use, modify, and redistribute this template
-for academic, personal, and commercial purposes under the
-terms of the license.
+## Author & Maintainer
 
-When redistributing this template or its modified versions:
+**Mirage Rahman (何善)**
 
-- Retain applicable copyright and attribution notices.
-- Include a copy of the Apache License 2.0.
-- Clearly indicate modifications in changed files.
-- Preserve applicable attribution from the NOTICE file.
+- GitHub: [Miraj-Rahman-AI](https://github.com/Miraj-Rahman-AI)
+- Email: miraj.ai.edu.uk@outlook.com
+- WeChat: `MirageRahman-AI`
 
-Please acknowledge the original repository when sharing
-this template publicly.
+## License
 
-Students may use this template to prepare and submit their
-own theses without including my name in their thesis.
+Copyright © 2026 Mirage Rahman (何善).
 
-**Maintainer:** [Mahabubur Rahman Miraj](https://github.com/Miraj-Rahman-AI)
+Original contributions to this repository are distributed under
+the [Apache License 2.0](./LICENSE).
 
-**Original Repository:** [CQU-Thesis-LaTeX-Template](https://github.com/Miraj-Rahman-AI/CQU-Thesis-LaTeX-Template)
+Students are welcome to use and customize this template for their
+own academic theses without including the template maintainer's
+name in their submitted thesis.
 
-Third-party resources remain subject to their respective licenses.
+When redistributing the template, please retain applicable copyright,
+license, and attribution notices and identify your modifications.
+
+Third-party components and university documents remain subject to
+their respective licenses and terms.
 
 ---
 
@@ -169,8 +370,6 @@ Third-party resources remain subject to their respective licenses.
 
 **Chongqing University · 重庆大学**
 
-LaTeX · XeLaTeX · Overleaf · TeXstudio
-
-⭐ If you find this template helpful, please consider starring the repository.
+If you find this template useful, please consider giving the repository a ⭐.
 
 </div>
